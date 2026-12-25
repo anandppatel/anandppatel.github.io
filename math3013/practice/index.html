@@ -43,7 +43,7 @@ footer{border-top:1px solid var(--border-color);background:var(--header-bg)}
 </style>
 </head>
 <body>
-<header><div class="header-inner"><h1>MATH 3013 · More practice</h1><p>Linear Algebra &nbsp; | &nbsp; Spring 2027</p></div></header>
+<header><div class="header-inner"><h1>MATH 3013 · More practice</h1><p>Linear Algebra &nbsp; | &nbsp; Spring 2027 &nbsp; · &nbsp; <a style="color:var(--link-color)" href="/math3013/">All assignments</a></p></div></header>
 <main class="practice">
 <p>Pick a homework number and try a problem on paper. If you get stuck, open the hint. When you’re ready, compare your work with the solution.</p>
 <div class="controls">
@@ -63,8 +63,7 @@ footer{border-top:1px solid var(--border-color);background:var(--header-bg)}
 <script>
 "use strict";
 
-const topics=[
-["Vectors and linear combinations","1.1"],["Length and distance","1.1–1.2"],["Dot products and projections","1.2"],["Lines and planes","1.3"],["Systems of equations","2.1"],["Row reduction","2.2"],["Consistency and span","2.2–2.3"],["Linear independence","2.3"],["Review for Exam 1","1.1–1.3, 2.1–2.3"],["Matrix operations","3.1"],["Matrix algebra","3.2"],["Inverses","3.3"],["Subspaces and bases","3.5"],["Row, column and null spaces","3.5"],["Rank and nullity","3.5"],["Linearity","3.6"],["Review for Exam 2","3.1–3.3, 3.5–3.6"],["Recovering a linear map","3.6"],["Composition and geometry","3.6"],["Computing determinants","4.2"],["What determinants tell us","4.2"],["Eigenvalues and eigenvectors","4.1"],["Eigenspaces and multiplicities","4.3"],["Finding an eigenbasis","4.3–4.4"],["Similarity and powers","4.4"],["Review for Exam 3","3.6, 4.1–4.4"],["Orthogonality and complements","5.1–5.2"],["The closest point","5.2"],["Gram–Schmidt","5.3"],["One matrix, eight questions","Cumulative"]];
+const topics=[["Vectors and linear combinations"], ["Length and distance"], ["Dot products and projections"], ["Lines and planes"], ["Systems of equations"], ["Row reduction"], ["Consistency and span"], ["Linear independence"], ["Review for Exam 1"], ["Matrix operations"], ["Matrix algebra"], ["Inverses"], ["Subspaces and bases"], ["Row, column and null spaces"], ["Rank and nullity"], ["Linearity"], ["Review for Exam 2"], ["Recovering a linear map"], ["Composition and geometry"], ["Computing determinants"], ["What determinants tell us"], ["Eigenvalues and eigenvectors"], ["Eigenspaces and multiplicities"], ["Finding an eigenbasis"], ["Similarity and powers"], ["Review for Exam 3"], ["Orthogonality and complements"], ["The closest point"], ["Gram–Schmidt"], ["One matrix, eight questions"]];
 const nums=[-3,-2,-1,1,2,3],all=[-3,-2,-1,0,1,2,3],pick=(a,r)=>a[Math.floor(r()*a.length)],n=r=>pick(nums,r),z=r=>pick(all,r),v=(d,r)=>Array.from({length:d},()=>z(r));
 const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),scale=(a,k)=>a.map(x=>x*k),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),eq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]),matrix=(...r)=>r,transpose=A=>A[0].map((_,j)=>A.map(r=>r[j])),mv=(A,b)=>A.map(r=>dot(r,b)),mul=(A,B)=>A.map(r=>transpose(B).map(c=>dot(r,c))),det2=A=>A[0][0]*A[1][1]-A[0][1]*A[1][0],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],det3=A=>dot(A[0],cross(A[1],A[2]));
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
@@ -580,7 +579,7 @@ function show(){
  if(!q.check)throw new Error("Invalid exercise");
  previous=q.question;
  lastType=chosen;
- byId("section").textContent="Homework "+number(i)+" · "+chosen.label+" · "+(chosen.source===29?"Cumulative review":"Poole, 4th ed. §"+topics[chosen.source][1]);
+ byId("section").textContent="Homework "+number(i)+" · "+chosen.label+(chosen.source===i?"":" · "+topics[chosen.source][0]);
  byId("hintbox").open=byId("answerbox").open=false;
  for(const id of ["question","hint","answer"])render(id,q[id]);
 }
