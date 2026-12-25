@@ -32,6 +32,12 @@ li a { padding:11px 0; text-decoration:none }
 .sheet { display:flex; flex:1; gap:.65em; font-weight:600 }
 .num { min-width:2ch; color:var(--meta-color); font-weight:400; font-variant-numeric:tabular-nums lining-nums }
 .practice-link { font-size:1rem; white-space:nowrap }
+.options { display:flex; align-items:baseline; gap:1.1rem }
+.sheet { min-width:0; overflow-wrap:anywhere }
+@media (max-width:580px) {
+  .options { flex-direction:column-reverse; align-items:end; gap:0; padding:4px 0 }
+  .options .practice-link { padding:7px 0 }
+}
 .footer-inner { font-size:1rem }
 @media (max-width:480px) {
   main,.header-inner,.footer-inner { padding-inline:16px }
@@ -60,7 +66,7 @@ li a { padding:11px 0; text-decoration:none }
     <h2>Homework</h2>
     <a class="packet" href="MATH3013_Homework.pdf"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>All 30 sheets (PDF)</a>
   </div>
-  <p>Click a title to open the homework sheet. Choose <em>More practice</em> for new problems on the same topic, with hints and worked solutions.</p>
+  <p>Click a title to open the sheet. <em>More practice</em> gives you new problems with hints and worked solutions. On eight sheets, Problem 6 uses arithmetic modulo 2. Choose <em>F₂ practice</em> to try another one.</p>
   <nav aria-label="Jump to homework numbers">
     <a href="#sets-01">HW 01–09</a>
     <a href="#sets-10">HW 10–17</a>
@@ -70,14 +76,14 @@ li a { padding:11px 0; text-decoration:none }
   <section id="sets-01" aria-labelledby="unit-01">
     <div class="unit"><h3 id="unit-01">Vectors and linear systems</h3><span>Exam 1</span></div>
     <ol start="1" role="list">
-      <li id="hw-01"><a class="sheet" href="homework/HW01.pdf" aria-label="Homework 01. Vectors and linear combinations (PDF)"><span class="num">01</span>Vectors and linear combinations</a><a class="practice-link" href="practice/#hw-01" aria-label="More practice for Homework 01">More practice</a></li>
+      <li id="hw-01"><a class="sheet" href="homework/HW01.pdf" aria-label="Homework 01. Vectors and linear combinations (PDF)"><span class="num">01</span>Vectors and linear combinations</a><span class="options"><a class="practice-link" href="practice/#hw-01-f2" aria-label="F₂ practice for Homework 01">F₂ practice</a><a class="practice-link" href="practice/#hw-01" aria-label="More practice for Homework 01">More practice</a></span></li>
       <li id="hw-02"><a class="sheet" href="homework/HW02.pdf" aria-label="Homework 02. Length and distance (PDF)"><span class="num">02</span>Length and distance</a><a class="practice-link" href="practice/#hw-02" aria-label="More practice for Homework 02">More practice</a></li>
       <li id="hw-03"><a class="sheet" href="homework/HW03.pdf" aria-label="Homework 03. Dot products and projections (PDF)"><span class="num">03</span>Dot products and projections</a><a class="practice-link" href="practice/#hw-03" aria-label="More practice for Homework 03">More practice</a></li>
       <li id="hw-04"><a class="sheet" href="homework/HW04.pdf" aria-label="Homework 04. Lines and planes (PDF)"><span class="num">04</span>Lines and planes</a><a class="practice-link" href="practice/#hw-04" aria-label="More practice for Homework 04">More practice</a></li>
       <li id="hw-05"><a class="sheet" href="homework/HW05.pdf" aria-label="Homework 05. Systems of equations (PDF)"><span class="num">05</span>Systems of equations</a><a class="practice-link" href="practice/#hw-05" aria-label="More practice for Homework 05">More practice</a></li>
-      <li id="hw-06"><a class="sheet" href="homework/HW06.pdf" aria-label="Homework 06. Row reduction (PDF)"><span class="num">06</span>Row reduction</a><a class="practice-link" href="practice/#hw-06" aria-label="More practice for Homework 06">More practice</a></li>
+      <li id="hw-06"><a class="sheet" href="homework/HW06.pdf" aria-label="Homework 06. Row reduction (PDF)"><span class="num">06</span>Row reduction</a><span class="options"><a class="practice-link" href="practice/#hw-06-f2" aria-label="F₂ practice for Homework 06">F₂ practice</a><a class="practice-link" href="practice/#hw-06" aria-label="More practice for Homework 06">More practice</a></span></li>
       <li id="hw-07"><a class="sheet" href="homework/HW07.pdf" aria-label="Homework 07. Consistency and span (PDF)"><span class="num">07</span>Consistency and span</a><a class="practice-link" href="practice/#hw-07" aria-label="More practice for Homework 07">More practice</a></li>
-      <li id="hw-08"><a class="sheet" href="homework/HW08.pdf" aria-label="Homework 08. Linear independence (PDF)"><span class="num">08</span>Linear independence</a><a class="practice-link" href="practice/#hw-08" aria-label="More practice for Homework 08">More practice</a></li>
+      <li id="hw-08"><a class="sheet" href="homework/HW08.pdf" aria-label="Homework 08. Linear independence (PDF)"><span class="num">08</span>Linear independence</a><span class="options"><a class="practice-link" href="practice/#hw-08-f2" aria-label="F₂ practice for Homework 08">F₂ practice</a><a class="practice-link" href="practice/#hw-08" aria-label="More practice for Homework 08">More practice</a></span></li>
       <li id="hw-09"><a class="sheet" href="homework/HW09.pdf" aria-label="Homework 09. Review for Exam 1 (PDF)"><span class="num">09</span>Review for Exam 1</a><a class="practice-link" href="practice/#hw-09" aria-label="More practice for Homework 09">More practice</a></li>
     </ol>
   </section>
@@ -87,9 +93,9 @@ li a { padding:11px 0; text-decoration:none }
       <li id="hw-10"><a class="sheet" href="homework/HW10.pdf" aria-label="Homework 10. Matrix operations (PDF)"><span class="num">10</span>Matrix operations</a><a class="practice-link" href="practice/#hw-10" aria-label="More practice for Homework 10">More practice</a></li>
       <li id="hw-11"><a class="sheet" href="homework/HW11.pdf" aria-label="Homework 11. Matrix algebra (PDF)"><span class="num">11</span>Matrix algebra</a><a class="practice-link" href="practice/#hw-11" aria-label="More practice for Homework 11">More practice</a></li>
       <li id="hw-12"><a class="sheet" href="homework/HW12.pdf" aria-label="Homework 12. Inverses (PDF)"><span class="num">12</span>Inverses</a><a class="practice-link" href="practice/#hw-12" aria-label="More practice for Homework 12">More practice</a></li>
-      <li id="hw-13"><a class="sheet" href="homework/HW13.pdf" aria-label="Homework 13. Subspaces and bases (PDF)"><span class="num">13</span>Subspaces and bases</a><a class="practice-link" href="practice/#hw-13" aria-label="More practice for Homework 13">More practice</a></li>
+      <li id="hw-13"><a class="sheet" href="homework/HW13.pdf" aria-label="Homework 13. Subspaces and bases (PDF)"><span class="num">13</span>Subspaces and bases</a><span class="options"><a class="practice-link" href="practice/#hw-13-f2" aria-label="F₂ practice for Homework 13">F₂ practice</a><a class="practice-link" href="practice/#hw-13" aria-label="More practice for Homework 13">More practice</a></span></li>
       <li id="hw-14"><a class="sheet" href="homework/HW14.pdf" aria-label="Homework 14. Row, column and null spaces (PDF)"><span class="num">14</span>Row, column and null spaces</a><a class="practice-link" href="practice/#hw-14" aria-label="More practice for Homework 14">More practice</a></li>
-      <li id="hw-15"><a class="sheet" href="homework/HW15.pdf" aria-label="Homework 15. Rank and nullity (PDF)"><span class="num">15</span>Rank and nullity</a><a class="practice-link" href="practice/#hw-15" aria-label="More practice for Homework 15">More practice</a></li>
+      <li id="hw-15"><a class="sheet" href="homework/HW15.pdf" aria-label="Homework 15. Rank and nullity (PDF)"><span class="num">15</span>Rank and nullity</a><span class="options"><a class="practice-link" href="practice/#hw-15-f2" aria-label="F₂ practice for Homework 15">F₂ practice</a><a class="practice-link" href="practice/#hw-15" aria-label="More practice for Homework 15">More practice</a></span></li>
       <li id="hw-16"><a class="sheet" href="homework/HW16.pdf" aria-label="Homework 16. Linearity (PDF)"><span class="num">16</span>Linearity</a><a class="practice-link" href="practice/#hw-16" aria-label="More practice for Homework 16">More practice</a></li>
       <li id="hw-17"><a class="sheet" href="homework/HW17.pdf" aria-label="Homework 17. Review for Exam 2 (PDF)"><span class="num">17</span>Review for Exam 2</a><a class="practice-link" href="practice/#hw-17" aria-label="More practice for Homework 17">More practice</a></li>
     </ol>
@@ -100,10 +106,10 @@ li a { padding:11px 0; text-decoration:none }
       <li id="hw-18"><a class="sheet" href="homework/HW18.pdf" aria-label="Homework 18. Recovering a linear map (PDF)"><span class="num">18</span>Recovering a linear map</a><a class="practice-link" href="practice/#hw-18" aria-label="More practice for Homework 18">More practice</a></li>
       <li id="hw-19"><a class="sheet" href="homework/HW19.pdf" aria-label="Homework 19. Composition and geometry (PDF)"><span class="num">19</span>Composition and geometry</a><a class="practice-link" href="practice/#hw-19" aria-label="More practice for Homework 19">More practice</a></li>
       <li id="hw-20"><a class="sheet" href="homework/HW20.pdf" aria-label="Homework 20. Computing determinants (PDF)"><span class="num">20</span>Computing determinants</a><a class="practice-link" href="practice/#hw-20" aria-label="More practice for Homework 20">More practice</a></li>
-      <li id="hw-21"><a class="sheet" href="homework/HW21.pdf" aria-label="Homework 21. What determinants tell us (PDF)"><span class="num">21</span>What determinants tell us</a><a class="practice-link" href="practice/#hw-21" aria-label="More practice for Homework 21">More practice</a></li>
+      <li id="hw-21"><a class="sheet" href="homework/HW21.pdf" aria-label="Homework 21. What determinants tell us (PDF)"><span class="num">21</span>What determinants tell us</a><span class="options"><a class="practice-link" href="practice/#hw-21-f2" aria-label="F₂ practice for Homework 21">F₂ practice</a><a class="practice-link" href="practice/#hw-21" aria-label="More practice for Homework 21">More practice</a></span></li>
       <li id="hw-22"><a class="sheet" href="homework/HW22.pdf" aria-label="Homework 22. Eigenvalues and eigenvectors (PDF)"><span class="num">22</span>Eigenvalues and eigenvectors</a><a class="practice-link" href="practice/#hw-22" aria-label="More practice for Homework 22">More practice</a></li>
       <li id="hw-23"><a class="sheet" href="homework/HW23.pdf" aria-label="Homework 23. Eigenspaces and multiplicities (PDF)"><span class="num">23</span>Eigenspaces and multiplicities</a><a class="practice-link" href="practice/#hw-23" aria-label="More practice for Homework 23">More practice</a></li>
-      <li id="hw-24"><a class="sheet" href="homework/HW24.pdf" aria-label="Homework 24. Finding an eigenbasis (PDF)"><span class="num">24</span>Finding an eigenbasis</a><a class="practice-link" href="practice/#hw-24" aria-label="More practice for Homework 24">More practice</a></li>
+      <li id="hw-24"><a class="sheet" href="homework/HW24.pdf" aria-label="Homework 24. Finding an eigenbasis (PDF)"><span class="num">24</span>Finding an eigenbasis</a><span class="options"><a class="practice-link" href="practice/#hw-24-f2" aria-label="F₂ practice for Homework 24">F₂ practice</a><a class="practice-link" href="practice/#hw-24" aria-label="More practice for Homework 24">More practice</a></span></li>
       <li id="hw-25"><a class="sheet" href="homework/HW25.pdf" aria-label="Homework 25. Similarity and powers (PDF)"><span class="num">25</span>Similarity and powers</a><a class="practice-link" href="practice/#hw-25" aria-label="More practice for Homework 25">More practice</a></li>
       <li id="hw-26"><a class="sheet" href="homework/HW26.pdf" aria-label="Homework 26. Review for Exam 3 (PDF)"><span class="num">26</span>Review for Exam 3</a><a class="practice-link" href="practice/#hw-26" aria-label="More practice for Homework 26">More practice</a></li>
     </ol>
@@ -111,7 +117,7 @@ li a { padding:11px 0; text-decoration:none }
   <section id="sets-27" aria-labelledby="unit-27">
     <div class="unit"><h3 id="unit-27">Orthogonality and final review</h3></div>
     <ol start="27" role="list">
-      <li id="hw-27"><a class="sheet" href="homework/HW27.pdf" aria-label="Homework 27. Orthogonality and complements (PDF)"><span class="num">27</span>Orthogonality and complements</a><a class="practice-link" href="practice/#hw-27" aria-label="More practice for Homework 27">More practice</a></li>
+      <li id="hw-27"><a class="sheet" href="homework/HW27.pdf" aria-label="Homework 27. Orthogonality and complements (PDF)"><span class="num">27</span>Orthogonality and complements</a><span class="options"><a class="practice-link" href="practice/#hw-27-f2" aria-label="F₂ practice for Homework 27">F₂ practice</a><a class="practice-link" href="practice/#hw-27" aria-label="More practice for Homework 27">More practice</a></span></li>
       <li id="hw-28"><a class="sheet" href="homework/HW28.pdf" aria-label="Homework 28. The closest point (PDF)"><span class="num">28</span>The closest point</a><a class="practice-link" href="practice/#hw-28" aria-label="More practice for Homework 28">More practice</a></li>
       <li id="hw-29"><a class="sheet" href="homework/HW29.pdf" aria-label="Homework 29. Gram–Schmidt (PDF)"><span class="num">29</span>Gram–Schmidt</a><a class="practice-link" href="practice/#hw-29" aria-label="More practice for Homework 29">More practice</a></li>
       <li id="hw-30"><a class="sheet" href="homework/HW30.pdf" aria-label="Homework 30. One matrix, eight questions (PDF)"><span class="num">30</span>One matrix, eight questions</a><a class="practice-link" href="practice/#hw-30" aria-label="More practice for Homework 30">More practice</a></li>

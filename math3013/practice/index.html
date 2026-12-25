@@ -46,6 +46,7 @@ footer{border-top:1px solid var(--border-color);background:var(--header-bg)}
 <header><div class="header-inner"><h1>MATH 3013 · More practice</h1><p>Linear Algebra &nbsp; | &nbsp; Spring 2027 &nbsp; · &nbsp; <a style="color:var(--link-color)" href="/math3013/">All assignments</a></p></div></header>
 <main class="practice">
 <p>Pick a homework number and try a problem on paper. If you get stuck, open the hint. When you’re ready, compare your work with the solution.</p>
+<p class="muted">Work over the real numbers unless a problem specifies F₂. In F₂ the only scalars are 0 and 1. Arithmetic is modulo 2, so 1 + 1 = 0.</p>
 <div class="controls">
   <div class="field"><label for="topic">Homework</label><select id="topic"></select></div>
   <div class="field kind"><label for="type">Problem type</label><select id="type"></select></div>
@@ -55,7 +56,7 @@ footer{border-top:1px solid var(--border-color);background:var(--header-bg)}
 <div id="problem" aria-live="polite" aria-atomic="true"><p id="question" class="problemtext"></p></div>
 <details id="hintbox"><summary>Hint</summary><p id="hint" class="worked"></p></details>
 <details id="answerbox"><summary>Worked answer</summary><p id="answer" class="worked"></p></details>
-<section class="concept" aria-labelledby="concept-heading"><h2 id="concept-heading">A question to think about</h2><p id="concept" class="problemtext"></p><details id="concepthintbox"><summary>Hint</summary><p id="concepthint" class="worked"></p></details><details id="conceptanswerbox"><summary>One answer</summary><p id="conceptanswer" class="worked"></p></details></section>
+<section class="concept" aria-labelledby="concept-heading"><h2 id="concept-heading">A question to think about</h2><p class="muted">For this question, work over the real numbers.</p><p id="concept" class="problemtext"></p><details id="concepthintbox"><summary>Hint</summary><p id="concepthint" class="worked"></p></details><details id="conceptanswerbox"><summary>One answer</summary><p id="conceptanswer" class="worked"></p></details></section>
 <noscript><p>JavaScript generates the practice problems. Here's one without it: solve x + 2y = 4 and 3x + 6y = 12.</p><details><summary>Answer</summary><p>Both equations describe the same line: (x,y)=(4−2t,t), t real.</p></details></noscript>
 <p class="muted">There’s nothing to turn in here. This page doesn’t collect your work.</p>
 </main>
@@ -535,6 +536,77 @@ extra(30,'A scaled reflection',r=>{
  return p('For A = '+sm(A)+', find (1) Ax at x = '+fmt(x)+', (2) det A, (3) rank, (4) nullity, (5) A², (6) A⁻¹, (7) eigenvalues and (8) an orthogonal eigenbasis.', 'The map exchanges the coordinates and multiplies both by the same number.', 'Swapping and scaling gives (1) '+fmt(y)+'. The determinant (2) is '+(-a*a)+', so (3) rank 2 and (4) nullity 0. Two swaps cancel, giving (5) A² = '+a*a+'I and (6) A⁻¹ = A/'+a*a+'. Equal coordinates keep their order and opposite coordinates change sign. Thus (7) λ = '+a+' and '+(-a)+' with (8) respective eigenvectors (1, 1) and (1, −1).',det2(A)===-a*a&&eq(mul(A,A).flat(),[a*a,0,0,a*a]));
 });
 
+// Short comparisons with arithmetic in the field of two elements.
+const bits=(m,d)=>Array.from({length:d},(_,i)=>(m>>(d-1-i))&1);
+const b3=m=>fmt(bits(m,3));
+const nonzero3=[1,2,3,4,5,6,7];
+extra(1,"F₂ · Adding binary vectors",r=>{
+  const choices=Array.from({length:15},(_,i)=>i+1);
+  const i=pick(choices,r),j=pick(choices.filter(k=>k!==i && (k&i)),r);
+  const u=fmt(bits(i,4)),v=fmt(bits(j,4)),w=fmt(bits(i^j,4));
+  return p(`In F₂⁴, let u = ${u} and v = ${v}. Find w so that u + w = v.`,
+    'What happens if you add u to both sides? Remember that 1 + 1 = 0.',
+    `Every vector added to itself gives zero in F₂⁴. Adding u to both sides leaves w = u + v = ${u} + ${v} = ${w}.`);
+});
+extra(6,"F₂ · Row reduction",r=>{
+  const [a,b]=pick([[0,0],[0,1],[1,1]],r);
+  const d=a^b,c=pick([d,d,1^d],r);
+  return p(`Solve over F₂. List every solution (x, y, z).\nx + y = ${a}\ny + z = ${b}\nx + z = ${c}`,
+    'Add the first two rows. Compare the result with the last row.',
+    `Adding the first two rows gives x + z = ${d}. `+(d!==c?
+      `The last row gives x + z = ${c}. Adding these rows gives 0 = 1, so there is no solution.`:
+      `This is the last row. Set z = t. Then x = ${d?'1 + ':''}t and y = ${b?'1 + ':''}t. Taking t = 0 and t = 1 gives ${fmt([d,b,0])} and ${fmt([1^d,1^b,1])}.`));
+});
+extra(8,"F₂ · Linear independence",r=>{
+  const i=pick([1,2,4,7],r),j=pick(nonzero3.filter(m=>m!==i),r),s=i^j;
+  const k=pick([s,pick(nonzero3.filter(m=>m!==i&&m!==j&&m!==s),r)],r);
+  return p(`Are u = ${b3(i)}, v = ${b3(j)} and w = ${b3(k)} linearly independent over F₂?`,
+    'How many choices are there for the coefficients of u and v? List the combinations.',
+    `The distinct nonzero vectors u and v are independent over F₂. Their span consists of (0, 0, 0), ${b3(i)}, ${b3(j)} and u + v = ${b3(s)}. `+
+    (k===s?'Here w = u + v, so u + v + w = 0. The three vectors are dependent.':'The vector w is outside that span. All three are independent.'));
+});
+extra(13,"F₂ · A basis from free variables",r=>{
+  const a=bits(pick([1,2,3,4,5,6],r),3);
+  const basis=a.map((x,i)=>fmt([...bits(4>>i,3),x]));
+  const rhs=a.map((x,i)=>x?['x','y','z'][i]:'').filter(Boolean).join(' + ');
+  return p(`Find a basis for the subspace of F₂⁴ consisting of all (x, y, z, w) with w = ${rhs}. How many vectors are in the subspace?`,
+    'Choose x, y and z freely. What happens when just one of them is 1?',
+    `A basis is ${basis.join(', ')}. The first three entries make the vectors independent. Combining them with coefficients x, y and z gives (x, y, z, ${rhs}). The three free entries give 2³ = 8 vectors.`);
+});
+extra(15,"F₂ · Counting solutions",r=>{
+  const m=pick([2,3,4],r),n=m+pick([1,2,3],r),k=pick([m-1,m],r),d=n-k;
+  return p(`A is a ${m} × ${n} matrix of rank ${k} over F₂. How many vectors solve Ax = 0? How many solve Ax = b if the system is consistent?`,
+    'Count the free variables. How many choices does each one have?',
+    `The nullity is ${n} − ${k} = ${d}. There are two choices for each free variable, giving 2${'⁰¹²³⁴'[d]} = ${2**d} solutions to Ax = 0. Adding a particular solution to the kernel vectors gives each solution of Ax = b exactly once, so there are also ${2**d} of them.`);
+});
+extra(21,"F₂ · Invertibility modulo 2",r=>{
+  const a=pick([1,2,3],r),b=pick([1,2,3],r),c=pick([1,2,3],r);
+  const d=pick([1,2,3,4].filter(x=>a*x!==b*c),r),D=a*d-b*c;
+  return p(`Is A = ${sm([[a,b],[c,d]])} invertible over the real numbers? What if you reduce every entry modulo 2 and work over F₂?`,
+    'Compute the determinant as an integer. What is its remainder modulo 2?',
+    `The determinant is ${a}·${d} − ${b}·${c} = ${D}, so A is invertible over the reals. `+
+    (D%2?'It is odd, so the reduced determinant is 1 in F₂. The reduced matrix is invertible.':'It is even, so the reduced determinant is 0 in F₂. The reduced matrix is singular.'));
+});
+extra(24,"F₂ · Finding an eigenbasis",r=>{
+  const a=pick([0,1],r),b=pick([0,1],r),upper=pick([true,false],r);
+  const A=upper?[[a,1],[0,b]]:[[b,0],[1,a]],e=upper?'(1, 0)':'(0, 1)';
+  return p(`Does A = ${sm(A)} have an eigenbasis over F₂? Exhibit one if possible.`,
+    'The only nonzero vectors are (1, 0), (0, 1) and (1, 1). You can also read the eigenvalues from the diagonal.',
+    `The matrix is triangular. `+(a===b?
+    `The only eigenvalue is ${a}. From Av = ${a?'v':'0'}, the ${upper?'second':'first'} coordinate of v must be 0. The only nonzero eigenvector is ${e}, so there is no eigenbasis.`:
+    `Its eigenvalues are 0 and 1. The vector ${e} has eigenvalue ${a}, and A(1, 1) = ${fmt([b,b])}, so (1, 1) has eigenvalue ${b}. These two vectors form an eigenbasis.`));
+});
+extra(27,"F₂ · Orthogonal complements",r=>{
+  const a=bits(pick(nonzero3,r),3),i=a.indexOf(1),v=fmt(a);
+  const vars=['x','y','z'],f=[0,1,2].filter(j=>j!==i);
+  const basis=f.map(j=>fmt(vars.map((_,k)=>k===i?a[j]:Number(k===j))));
+  const sum=vars.filter((_,j)=>a[j]).join(' + '),rhs=f.filter(j=>a[j]).map(j=>vars[j]).join(' + ')||'0';
+  const d=a.reduce((x,y)=>x+y,0)%2;
+  return p(`In F₂³ let W be the span of v = ${v}. Use the coordinate dot product modulo 2. Find a basis for W⊥. Does v belong to W⊥?`,
+    'Set (x, y, z) · v = 0. Then test v itself in this equation.',
+    `We need ${sum} = 0${rhs==='0'?'':`, or ${vars[i]} = ${rhs}`}. Choose ${vars[f[0]]} and ${vars[f[1]]} freely. Setting that pair to (1, 0) and (0, 1) gives a basis ${basis[0]}, ${basis[1]}. Since v · v = ${d}, v ${d?'does not belong':'belongs'} to W⊥.`);
+});
+
 for(const [review,first,last] of [[9,1,8],[17,10,16],[26,18,25]]){
  sets[review-1]=sets.slice(first-1,last).flat();
 }
@@ -583,17 +655,22 @@ function show(){
  byId("hintbox").open=byId("answerbox").open=false;
  for(const id of ["question","hint","answer"])render(id,q[id]);
 }
-function selectHomework(i){
+function selectHomework(i,overF2=false){
  topic.value=String(i);
  typeMenu.replaceChildren(new Option("Mixed practice","mix"));
  sets[i].forEach(({label,source},j)=>typeMenu.add(new Option((source===i?"":number(source)+" — ")+label,j)));
+ if(overF2){
+  const opt=sets[i].findIndex(t=>t.source===i && t.label.startsWith("F₂"));
+  if(opt>=0)typeMenu.value=String(opt);
+ }
  ["concept","concepthint","conceptanswer"].forEach((id,j)=>render(id,concepts[i][j]));
  byId("concepthintbox").open=byId("conceptanswerbox").open=false;
  show();
 }
 function fromHash(){
- const i=topics.findIndex((_,j)=>hwHash(j)===location.hash);
- selectHomework(i<0?0:i);
+ const hash=location.hash.replace(/-f2$/,"");
+ const i=topics.findIndex((_,j)=>hwHash(j)===hash);
+ selectHomework(i<0?0:i,i>=0 && hash!==location.hash);
 }
 topic.addEventListener("change",()=>{
  const i=Number(topic.value);
@@ -601,7 +678,13 @@ topic.addEventListener("change",()=>{
  try {history.replaceState(null,"",hwHash(i))} catch(e) { /* Local previews may restrict history. */ }
 });
 window.addEventListener("hashchange",fromHash);
-typeMenu.addEventListener("change",show);
+typeMenu.addEventListener("change",()=>{
+ const i=Number(topic.value);
+ const choice=sets[i][typeMenu.value];
+ const suffix=choice && choice.source===i && choice.label.startsWith("F₂")?"-f2":"";
+ try {history.replaceState(null,"",hwHash(i)+suffix)} catch(e) {}
+ show();
+});
 byId("new").addEventListener("click",show);
 fromHash();
 
