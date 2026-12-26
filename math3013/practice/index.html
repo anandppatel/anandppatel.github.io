@@ -40,13 +40,22 @@ footer{border-top:1px solid var(--border-color);background:var(--header-bg)}
 @media(max-width:690px){.controls .field:first-child{flex-basis:100%}.controls .field.kind{flex-basis:148px}.practice #new{padding-inline:.65rem}.practice #question,.practice .worked{font-size:18px}}
 @media(max-width:520px){.practice,.header-inner,.footer-inner{padding:18px 14px}.controls{gap:8px}.controls button{flex:0 1 auto}.field{flex-basis:100%}}
 @media print{.controls,.practice .muted:not(#section){display:none}body,#problem,.practice details{background:#fff}details:not([open]){display:none}}
+.practice sup,.practice sub{position:relative;font-size:.72em;line-height:0;vertical-align:baseline}
+.practice sup{top:-.55em}.practice sub{bottom:-.22em}
+.binary-field{font-family:"STIX Two Math","STIXGeneral","Cambria Math","DejaVu Sans",serif;white-space:nowrap}
+.binary-field sub,.binary-field sup{display:inline-block;min-width:.68em;text-align:center}
+.binary-field sub+sup{margin-inline-start:-.68em}
+.practice a{color:var(--link-color);text-underline-offset:.16em}
+.matrix.column-vector{row-gap:.06em;padding-inline:.55em;line-height:1.23}
+.matrix.column-vector>span{text-align:center}
+@media print{.matrix{overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <header><div class="header-inner"><h1>MATH 3013 · More practice</h1><p>Linear Algebra &nbsp; | &nbsp; Spring 2027 &nbsp; · &nbsp; <a style="color:var(--link-color)" href="/math3013/">All assignments</a></p></div></header>
 <main class="practice">
 <p>Pick a homework number and try a problem on paper. If you get stuck, open the hint. When you’re ready, compare your work with the solution.</p>
-<p class="muted">Work over the real numbers unless a problem specifies F₂. In F₂ the only scalars are 0 and 1. Arithmetic is modulo 2, so 1 + 1 = 0.</p>
+<p class="muted">Write vectors as columns. Work over the real numbers unless a problem specifies <span class="binary-field">𝔽<sub>2</sub></span>. In <span class="binary-field">𝔽<sub>2</sub></span> the scalars are 0 and 1, and 1 + 1 = 0. <a href="https://anandppatel.github.io/math3013/F2.pdf">A short introduction to <span class="binary-field">𝔽<sub>2</sub></span> (PDF)</a></p>
 <div class="controls">
   <div class="field"><label for="topic">Homework</label><select id="topic"></select></div>
   <div class="field kind"><label for="type">Problem type</label><select id="type"></select></div>
@@ -57,7 +66,7 @@ footer{border-top:1px solid var(--border-color);background:var(--header-bg)}
 <details id="hintbox"><summary>Hint</summary><p id="hint" class="worked"></p></details>
 <details id="answerbox"><summary>Worked answer</summary><p id="answer" class="worked"></p></details>
 <section class="concept" aria-labelledby="concept-heading"><h2 id="concept-heading">A question to think about</h2><p class="muted">For this question, work over the real numbers.</p><p id="concept" class="problemtext"></p><details id="concepthintbox"><summary>Hint</summary><p id="concepthint" class="worked"></p></details><details id="conceptanswerbox"><summary>One answer</summary><p id="conceptanswer" class="worked"></p></details></section>
-<noscript><p>JavaScript generates the practice problems. Here's one without it: solve x + 2y = 4 and 3x + 6y = 12.</p><details><summary>Answer</summary><p>Both equations describe the same line: (x,y)=(4−2t,t), t real.</p></details></noscript>
+<noscript><p>JavaScript generates the practice problems. Here's one without it: solve x + 2y = 4 and 3x + 6y = 12.</p><details><summary>Answer</summary><p>Both equations describe the same line. Choose any real t and set x = 4 − 2t and y = t.</p></details></noscript>
 <p class="muted">There’s nothing to turn in here. This page doesn’t collect your work.</p>
 </main>
 <footer><div class="footer-inner">Oklahoma State University · MATH 3013 · Anand Patel</div></footer>
@@ -69,7 +78,9 @@ const nums=[-3,-2,-1,1,2,3],all=[-3,-2,-1,0,1,2,3],pick=(a,r)=>a[Math.floor(r()*
 const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),scale=(a,k)=>a.map(x=>x*k),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),eq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]),matrix=(...r)=>r,transpose=A=>A[0].map((_,j)=>A.map(r=>r[j])),mv=(A,b)=>A.map(r=>dot(r,b)),mul=(A,B)=>A.map(r=>transpose(B).map(c=>dot(r,c))),det2=A=>A[0][0]*A[1][1]-A[0][1]*A[1][0],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],det3=A=>dot(A[0],cross(A[1],A[2]));
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
 function frac(a,b){if(!b)throw Error("zero denominator");if(b<0){a=-a;b=-b}let d=gcd(a,b);a/=d;b/=d;return b===1?String(a):a+"/"+b}
-const fmt=a=>"("+a.join(", ")+")",mat=A=>{const widths=A[0].map((_,i)=>Math.max(...A.map(r=>String(r[i]).length)));return A.map(r=>"[ "+r.map((x,i)=>String(x).padStart(widths[i])).join("  ")+" ]").join("\n")},sm=A=>"["+A.map(r=>"["+r.join(", ")+"]").join(", ")+"]",form=(a,vars)=>a.map((c,i)=>[c,vars[i]]).filter(([c])=>c!==0).map(([c,x],i)=>(i?(c<0?" − ":" + "):(c<0?"−":""))+(Math.abs(c)===1?"":Math.abs(c))+x).join("")||"0",root=d=>Number.isInteger(Math.sqrt(d))?String(Math.sqrt(d)):"√"+d;
+// A vector is a one-column matrix. Keep actual rows and scalar tuples distinct.
+const fmt=a=>sm(a.map(x=>[x]));
+const mat=A=>{const widths=A[0].map((_,i)=>Math.max(...A.map(r=>String(r[i]).length)));return A.map(r=>"[ "+r.map((x,i)=>String(x).padStart(widths[i])).join("  ")+" ]").join("\n")},sm=A=>"["+A.map(r=>"["+r.join(", ")+"]").join(", ")+"]",form=(a,vars)=>a.map((c,i)=>[c,vars[i]]).filter(([c])=>c!==0).map(([c,x],i)=>(i?(c<0?" − ":" + "):(c<0?"−":""))+(Math.abs(c)===1?"":Math.abs(c))+x).join("")||"0",root=d=>Number.isInteger(Math.sqrt(d))?String(Math.sqrt(d)):"√"+d;
 const p=(question,hint,answer,check=true)=>({question,hint,answer,check});
 function q01(r){let a=v(3,r),b=v(3,r),c=v(3,r),k=n(r),d=n(r),u=sub(b,a),w=add(c,scale(u,k));return p("A displacement goes from "+fmt(a)+" to "+fmt(b)+". Starting at "+fmt(c)+", make "+k+" times that displacement. Find the new endpoint.\nThen find "+d+" times the original displacement.","Subtract the tail from the tip, then scale the resulting vector.","The displacement is "+fmt(u)+". The new endpoint is "+fmt(w)+". The second requested vector is "+fmt(scale(u,d))+".",eq(sub(w,c),scale(u,k)))}
 function q02(r){let a=[n(r),z(r),n(r),z(r)],D=dot(a,a),b=n(r);return p("For v = "+fmt(a)+", find its length, a unit vector in the opposite direction, and a vector of length "+Math.abs(b)+" in the same direction.","The squared norm is the sum of the four squares.","‖v‖ = "+root(D)+". Opposite unit vector: "+fmt(scale(a,-1))+"/"+root(D)+". A vector of length "+Math.abs(b)+": "+fmt(scale(a,Math.abs(b)))+"/"+root(D)+".",D>0)}
@@ -78,30 +89,30 @@ function q04(r){let a=v(3,r),d=[1,n(r),z(r)],u=[n(r),z(r),z(r)],k=n(r);if(!dot(d
 function q05(r,kind){kind=kind||pick(["unique","infinite","none"],r);let a=n(r),b=n(r),x=n(r),y=n(r),k=n(r);if(kind==="unique"){let d=a*x+y,e=k*d+x;return p(form([a,1],["x","y"])+" = "+d+"\n"+form([k*a+1,k],["x","y"])+" = "+e+"\nClassify the system and give all solutions.","Subtract "+k+" times the first equation from the second.","The row operation yields x = "+x+". Substituting gives y = "+y+". Exactly one solution: "+fmt([x,y])+".",det2([[a,1],[k*a+1,k]])===-1&&eq(mv([[a,1],[k*a+1,k]],[x,y]),[d,e]))}let d=a*x+b*y,off=kind==="none"?n(r):0,e=k*d+off;return p(form([a,b],["x","y"])+" = "+d+"\n"+form([k*a,k*b],["x","y"])+" = "+e+"\nClassify the system and give all solutions.","Compare the second equation with "+k+" times the first.",off?"The difference is 0 = "+off+". No solution.":"The second repeats the first. Let y=t. Then x=("+d+(b<0?" + ":" − ")+Math.abs(b)+"t)/("+a+"); t is any real number.",det2([[a,b],[k*a,k*b]])===0&&a*e-k*a*d===a*off&&b*e-k*b*d===b*off)}
 function q06(r){let a=n(r),b=z(r),c=n(r),x=v(3,r);let U=[[1,a,b],[0,1,c],[0,0,1]],A=U.map(s=>s.slice());let k=n(r);A[2]=add(A[2],scale(A[0],k));let rhs=mv(A,x);return p("Find the RREF of the augmented matrix and give its solution.\n"+mat(A.map((s,i)=>s.concat(rhs[i]))),"First subtract "+k+" times row 1 from row 3.","Subtract "+k+" times row 1 from row 3. That gives z = "+x[2]+". Clear column 3 above the pivot to get y = "+x[1]+", then clear column 2 to get x = "+x[0]+". RREF:\n"+mat([[1,0,0,x[0]],[0,1,0,x[1]],[0,0,1,x[2]]])+"\nSolution: "+fmt(x)+".",det3(A)===1&&eq(mv(A,x),rhs))}
 function q07(r){let a=n(r),b=n(r),x=n(r),y=n(r),trueCase=pick([true,false],r),off=trueCase?0:n(r),u=[1,0,a],v=[0,1,b],w=[x,y,a*x+b*y+off];return p("Does "+fmt(w)+" belong to the span of "+fmt(u)+" and "+fmt(v)+"? Also describe that span by one equation.","The first two coordinates determine the only possible coefficients.","The coefficients must be "+x+" and "+y+". Their third coordinate would be "+(a*x+b*y)+", so "+(trueCase?"yes":"no")+". The span is z = "+form([a,b],["x","y"])+".",eq(add(scale(u,x),scale(v,y)),w)===trueCase)}
-function q08(r){let a=n(r),b=n(r),c=z(r);let u=[1,0,a],v=[0,1,b],t=a*c+b,rel=[-c,-1,1];return p("For which real t are "+fmt(u)+", "+fmt(v)+", ("+c+", 1, t) dependent? Give a nonzero relation in that case.","Compare the first two coordinates; then the third.","The first two vectors u and v are independent. For dependence, the third must be "+c+"u + v, which has third coordinate "+t+". So t="+t+"; the relation coefficients are "+fmt(rel)+".",eq(add(scale(u,c),v),[c,1,t]))}
+function q08(r){let a=n(r),b=n(r),c=z(r);let u=[1,0,a],v=[0,1,b],t=a*c+b,rel=[-c,-1,1];return p("For which real t are "+fmt(u)+", "+fmt(v)+", "+fmt([c,1,"t"])+" dependent? Give a nonzero relation in that case.","Compare the first two coordinates; then the third.","The first two vectors u and v are independent. For dependence, the third must be "+c+"u + v, which has third coordinate "+t+". So t="+t+"; the relation coefficients are "+fmt(rel)+".",eq(add(scale(u,c),v),[c,1,t]))}
 function q10(r){let A=[v(2,r),v(2,r)],B=[v(2,r),v(2,r)],AB=mul(A,B),C=A.map((x,i)=>add(x,B[i]));return p("A = "+sm(A)+"\nB = "+sm(B)+"\nCompute A+B and AB.","For AB, dot each row of A with each column of B.","A+B = "+sm(C)+". AB = "+sm(AB)+".",AB.every((row,i)=>row.every((x,j)=>x===A[i][0]*B[0][j]+A[i][1]*B[1][j])))}
 function q11(r){let a=n(r),b=n(r),A=[[1,a],[0,1]],B=[[1,0],[b,1]],AB=mul(A,B),BA=mul(B,A);return p("Find AB and BA and decide whether A and B commute.\nA = "+sm(A)+", B = "+sm(B),"Order matters in multiplication.","AB = "+sm(AB)+"; BA = "+sm(BA)+". The top-left entries are "+AB[0][0]+" and "+BA[0][0]+", so the matrices don’t commute.",!eq(AB.flat(),BA.flat()))}
-function q12(r){let a=n(r),b=n(r),A=[[a,1],[a*b+1,b]],D=det2(A),B=[[b,-1],[-(a*b+1),a]].map(row=>scale(row,D));return p("Find the inverse of A = "+sm(A)+". Verify your result by multiplication.","Row reduce [A | I]. Apply each row operation to both halves.","Subtract "+b+" times the first row from the second to get (1, 0) on the left. Swap the rows, then subtract "+a+" times the new first row from the second. The left half is now I and the right half is A⁻¹ = "+sm(B)+". Both products with A equal I.",eq(mul(A,B).flat(),[1,0,0,1])&&eq(mul(B,A).flat(),[1,0,0,1]))}
-function q13(r){let a=n(r),b=n(r),c=pick([0,n(r)],r),u=[1,0,a],v=[0,1,b];return p("Is the set of (x,y,z) satisfying z = "+form([a,b],["x","y"])+(c<0?" − "+(-c):c>0?" + "+c:"")+" a subspace of ℝ³? If so, give a basis.","Check whether the origin belongs. If it does, express a general element using x,y.",c?"No: the origin does not satisfy the equation.":"Yes. Every point is x"+fmt(u)+" + y"+fmt(v)+". These two vectors are independent by their first two coordinates, so they are a basis.",c!==0||dot([a,b,-1],u)===0&&dot([a,b,-1],v)===0)}
-function q14(r){let a=n(r),b=n(r),c=n(r),A=[[1,0,a],[0,1,b],[c,1,c*a+b]],u=[1,0,c],v=[0,1,1],w=[-a,-b,1];return p("Give a basis for each of the row space, column space, and null space of\n"+mat(A),"Replace row 3 with row 3 minus ("+c+") times row 1, then subtract row 2.","RREF has first two rows "+fmt(A[0])+" and "+fmt(A[1])+". Row basis: those rows. Column basis: "+fmt(u)+", "+fmt(v)+". Null basis: "+fmt(w)+".",eq(mv(A,w),[0,0,0])&&det3(A)===0)}
+function q12(r){let a=n(r),b=n(r),A=[[a,1],[a*b+1,b]],D=det2(A),B=[[b,-1],[-(a*b+1),a]].map(row=>scale(row,D));return p("Find the inverse of A = "+sm(A)+". Verify your result by multiplication.","Row reduce [A | I]. Apply each row operation to both halves.","Subtract "+b+" times the first row from the second to make the second row of the left block start with 1 and end with 0. Swap the rows, then subtract "+a+" times the new first row from the second. The left half is now I and the right half is A⁻¹ = "+sm(B)+". Both products with A equal I.",eq(mul(A,B).flat(),[1,0,0,1])&&eq(mul(B,A).flat(),[1,0,0,1]))}
+function q13(r){let a=n(r),b=n(r),c=pick([0,n(r)],r),u=[1,0,a],v=[0,1,b];return p("Is the set of vectors [[x],[y],[z]] satisfying z = "+form([a,b],["x","y"])+(c<0?" − "+(-c):c>0?" + "+c:"")+" a subspace of ℝ³? If so, give a basis.","Check whether the origin belongs. If it does, express a general element using x,y.",c?"No: the origin does not satisfy the equation.":"Yes. Every point is x"+fmt(u)+" + y"+fmt(v)+". These two vectors are independent by their first two coordinates, so they are a basis.",c!==0||dot([a,b,-1],u)===0&&dot([a,b,-1],v)===0)}
+function q14(r){let a=n(r),b=n(r),c=n(r),A=[[1,0,a],[0,1,b],[c,1,c*a+b]],u=[1,0,c],v=[0,1,1],w=[-a,-b,1];return p("Give a basis for each of the row space, column space, and null space of\n"+mat(A),"Replace row 3 with row 3 minus ("+c+") times row 1, then subtract row 2.","Transpose the nonzero rows of the RREF to get the row space basis "+fmt(A[0])+" and "+fmt(A[1])+". The original pivot columns "+fmt(u)+" and "+fmt(v)+" form a column space basis. The null space has basis "+fmt(w)+".",eq(mv(A,w),[0,0,0])&&det3(A)===0)}
 function q15(r){let a=n(r),b=z(r),c=n(r),d=z(r),A=[[1,0,a,b],[0,1,c,d],[0,0,0,0]],u=[-a,-c,1,0],v=[-b,-d,0,1];return p("Find rank, nullity, and a null-space basis of\n"+mat(A),"There are two pivot variables and two free variables.","Rank 2, nullity 2. Let the third and fourth variables be free. A null basis is "+fmt(u)+", "+fmt(v)+".",eq(mv(A,u),[0,0,0])&&eq(mv(A,v),[0,0,0]))}
-function q16(r){let a=n(r),b=n(r),c=pick([0,n(r)],r);return p("Is T(x,y)=("+form([a,b],["x","y"])+(c>0?" + "+c:c<0?" − "+(-c):"")+", "+form([1,-1],["x","y"])+") a linear transformation? Justify; if linear give the standard matrix.","A linear transformation sends zero to zero. If no constant term remains, look for a matrix representation.",c?"No: T(0,0) = "+fmt([c,0])+" ≠ (0,0).":"Yes: T(v)=Av for A="+sm([[a,b],[1,-1]])+". Matrix multiplication preserves sums and scalar multiples.",true)}
-function q18(r){let a=n(r),b=n(r),u=v(2,r),v2=v(2,r),A=transpose([u,sub(v2,scale(u,a))]),target=[b,1];return p("A linear map T satisfies T(1,0) = "+fmt(u)+" and T("+a+",1) = "+fmt(v2)+". Find its standard matrix and T"+fmt(target)+".","Write (0,1) = ("+a+",1) − ("+a+")(1,0).","T(0,1) = "+fmt(sub(v2,scale(u,a)))+". Matrix: "+sm(A)+". T"+fmt(target)+" = "+fmt(mv(A,target))+".",eq(mv(A,[a,1]),v2)&&eq(mv(A,[1,0]),u))}
-function q19(r){let a=n(r),b=n(r),S=[[1,a],[0,1]],T=[[b,0],[0,1]],v0=v(2,r),P=mul(T,S),Q=mul(S,T);return p("S and T have matrices "+sm(S)+" and "+sm(T)+". Write the matrices of T∘S and S∘T, and evaluate T∘S at "+fmt(v0)+".","The map applied first goes on the right.","T∘S: "+sm(P)+"; S∘T: "+sm(Q)+". T∘S("+fmt(v0)+") = "+fmt(mv(P,v0))+".",eq(mv(P,v0),mv(T,mv(S,v0))))}
-function q20(r){let a=n(r),b=n(r),c=n(r),d=z(r),e=z(r),f=n(r),A=[[a,d,e],[0,b,f],[0,0,c]],k=n(r);A[2]=add(A[2],scale(A[0],k));return p("Compute det(A) using row operations.\n"+mat(A),"Subtract "+k+" times row 1 from row 3; that does not change the determinant.","Subtract "+k+" times row 1 from row 3. This leaves the determinant unchanged and gives an upper triangular matrix with diagonal "+fmt([a,b,c])+". det(A) = "+a*b*c+".",det3(A)===a*b*c)}
+function q16(r){let a=n(r),b=n(r),c=pick([0,n(r)],r);return p("Is T[[x],[y]] = "+fmt([form([a,b],["x","y"])+(c>0?" + "+c:c<0?" − "+(-c):""),form([1,-1],["x","y"])])+" a linear transformation? Justify; if linear give the standard matrix.","A linear transformation sends zero to zero. If no constant term remains, look for a matrix representation.",c?"No. T[[0],[0]] = "+fmt([c,0])+" ≠ [[0],[0]].":"Yes: T(v)=Av for A="+sm([[a,b],[1,-1]])+". Matrix multiplication preserves sums and scalar multiples.",true)}
+function q18(r){let a=n(r),b=n(r),u=v(2,r),v2=v(2,r),A=transpose([u,sub(v2,scale(u,a))]),target=[b,1];return p("A linear map T satisfies T[[1],[0]] = "+fmt(u)+" and T"+fmt([a,1])+" = "+fmt(v2)+". Find its standard matrix and T"+fmt(target)+".","Write [[0],[1]] = "+fmt([a,1])+" − ("+a+")[[1],[0]].","T[[0],[1]] = "+fmt(sub(v2,scale(u,a)))+". Matrix: "+sm(A)+". T"+fmt(target)+" = "+fmt(mv(A,target))+".",eq(mv(A,[a,1]),v2)&&eq(mv(A,[1,0]),u))}
+function q19(r){let a=n(r),b=n(r),S=[[1,a],[0,1]],T=[[b,0],[0,1]],v0=v(2,r),P=mul(T,S),Q=mul(S,T);return p("S and T have matrices "+sm(S)+" and "+sm(T)+". Write the matrices of T∘S and S∘T, and evaluate T∘S at "+fmt(v0)+".","The map applied first goes on the right.","T∘S: "+sm(P)+"; S∘T: "+sm(Q)+". (T∘S)"+fmt(v0)+" = "+fmt(mv(P,v0))+".",eq(mv(P,v0),mv(T,mv(S,v0))))}
+function q20(r){let a=n(r),b=n(r),c=n(r),d=z(r),e=z(r),f=n(r),A=[[a,d,e],[0,b,f],[0,0,c]],k=n(r);A[2]=add(A[2],scale(A[0],k));return p("Compute det(A) using row operations.\n"+mat(A),"Subtract "+k+" times row 1 from row 3; that does not change the determinant.","Subtract "+k+" times row 1 from row 3. This leaves the determinant unchanged and gives an upper triangular matrix with diagonal entries "+a+", "+b+" and "+c+". det(A) = "+a*b*c+".",det3(A)===a*b*c)}
 function q21(r){let a=n(r),b=pick([0,n(r)],r),A=[[a,1],[0,b]],D=det2(A);return p("For A = "+sm(A)+", find det(A), decide whether Ax=w has a unique solution for every w, and describe the area scaling.","A square matrix is invertible precisely when its determinant is nonzero. Area is multiplied by |det|.","det(A)="+D+". "+(D?"Yes, A is invertible.":"No: the image lies in the x-axis.")+" Areas are scaled by "+Math.abs(D)+".",D===a*b)}
 function eig(r){let a=n(r),b=n(r);if(a===b)b=a===-1?1:a+1;let k=n(r),P=[[1,k],[0,1]],Pinv=[[1,-k],[0,1]],D=[[a,0],[0,b]],A=mul(mul(P,D),Pinv);return {a,b,k,P,Pinv,A}}
 function q22(r){let {a,b,k,A}=eig(r);return p("Find the eigenvalues of A = "+sm(A)+" and one eigenvector for each eigenvalue.","This matrix is upper triangular, so its diagonal gives the eigenvalues. Solve (A−λI)v=0.","λ="+a+": "+fmt([1,0])+". λ="+b+": "+fmt([k,1])+". They are independent.",eq(mv(A,[1,0]),[a,0])&&eq(mv(A,[k,1]),scale([k,1],b)))}
 function q23(r){let a=n(r),k=pick([0,n(r)],r),A=[[a,k],[0,a]];return p("For A = "+sm(A)+", find the characteristic polynomial, algebraic and geometric multiplicities, and decide if A is diagonalizable.","Subtract λI. Compare the dimension of the null space with the repeated eigenvalue's algebraic multiplicity.","The polynomial is (λ−("+a+"))². The sole eigenvalue is "+a+" with algebraic multiplicity 2. "+(k?"Its eigenspace is the x-axis, so geometric multiplicity 1; not diagonalizable.":"A="+a+"I, so eigenspace ℝ², geometric multiplicity 2; diagonalizable."),true)}
 function q24(r){let {a,b,k,A,P,Pinv}=eig(r),D=[[a,0],[0,b]];return p("Find an eigenbasis for A = "+sm(A)+", and write A=PDP⁻¹.","Find one eigenvector for each distinct diagonal entry.","P="+sm(P)+", D="+sm(D)+", P⁻¹="+sm(Pinv)+". The columns "+fmt([1,0])+", "+fmt([k,1])+" form the eigenbasis.",eq(mul(mul(P,D),Pinv).flat(),A.flat()))}
 function q25(r){let {a,b,k,A,P,Pinv}=eig(r),m=pick([2,3,4],r),B=mul(mul(P,[[a**m,0],[0,b**m]]),Pinv),C=[[1,0],[0,1]];for(let i=0;i<m;i++)C=mul(C,A);return p("Compute A^"+m+" for A = "+sm(A)+" using diagonalization.","Use A=PDP⁻¹ with P="+sm(P)+". Then A^m=PD^mP⁻¹.","D^"+m+"="+sm([[a**m,0],[0,b**m]])+". Multiplication gives "+sm(B)+".",eq(B.flat(),C.flat()))}
-function q27(r){let a=n(r),b=n(r),u=[1,0,a],v=[0,1,b],w=[-a,-b,1];return p("Find a basis for the orthogonal complement of span{"+fmt(u)+", "+fmt(v)+"} in ℝ³.","Write an unknown vector (x,y,z) and set both dot products to zero.","x + ("+a+")z = 0, y + ("+b+")z = 0. The orthogonal complement has basis "+fmt(w)+".",dot(u,w)===0&&dot(v,w)===0)}
+function q27(r){let a=n(r),b=n(r),u=[1,0,a],v=[0,1,b],w=[-a,-b,1];return p("Find a basis for the orthogonal complement of span{"+fmt(u)+", "+fmt(v)+"} in ℝ³.","Write an unknown vector [[x],[y],[z]] and set both dot products to zero.","x + ("+a+")z = 0, y + ("+b+")z = 0. The orthogonal complement has basis "+fmt(w)+".",dot(u,w)===0&&dot(v,w)===0)}
 function q28(r){let a=n(r),u=[1,a,0],v=[-a,1,0],x=v0(r),D=dot(u,u),m=dot(u,x),k=dot(v,x),pt=[x[0],x[1],0];return p("Find the closest point to "+fmt(x)+" in the plane spanned by "+fmt(u)+" and "+fmt(v)+", and its distance.","The two spanning vectors are already orthogonal. Add the separate projections.","The plane is z=0. Projection = "+fmt(pt)+", distance = "+Math.abs(x[2])+". In the orthogonal basis the coefficients are "+frac(m,D)+", "+frac(k,D)+".",eq(add(scale(u,m),scale(v,k)),scale(pt,D)))}
 function v0(r){return [n(r),z(r),n(r)]}
 function q29(r){let a=n(r),b=n(r),c=n(r),d=n(r),u=[1,a,0],v=[-a,1,0],w=[0,0,1],x=u,y=add(v,scale(u,b)),z=add(add(w,scale(u,c)),scale(v,d));let D=dot(u,u);return p("Apply Gram–Schmidt to "+fmt(x)+", "+fmt(y)+", "+fmt(z)+". Give an orthogonal basis and then normalize it.","At each step subtract projections onto all earlier orthogonal vectors.","u₁="+fmt(u)+". Subtract "+b+"u₁ from the second vector to get u₂="+fmt(v)+". Subtract "+c+"u₁ and "+d+"u₂ from the third to get u₃="+fmt(w)+". Divide the first two vectors by "+root(D)+"; u₃ already has length one.",dot(u,v)===0&&dot(u,w)===0&&dot(v,w)===0&&det3([x,y,z])!==0)}
 function q30(r){let {a,b,k,A,P}=eig(r),D=a*b,A2=mul(A,A),invA=[[frac(b,D),frac(-A[0][1],D)],["0",frac(a,D)]];return p("One matrix, eight questions: A="+sm(A)+". Find (1) det A, (2) rank, (3) nullity, (4) inverse, (5) eigenvalues, (6) an eigenbasis, (7) A², (8) whether A is diagonalizable.","Begin with the upper triangular shape. Distinct nonzero diagonal entries simplify almost everything.","1. "+D+"; 2. 2; 3. 0; 4. "+sm(invA)+"; 5. "+a+", "+b+"; 6. "+fmt([1,0])+", "+fmt([k,1])+"; 7. "+sm(A2)+"; 8. Yes, the eigenvalues are distinct.",D!==0&&eq(mv(A,[k,1]),scale([k,1],b)))}
 const core=[q01,q02,q03,q04,q05,q06,q07,q08,null,q10,q11,q12,q13,q14,q15,q16,null,q18,q19,q20,q21,q22,q23,q24,q25,null,q27,q28,q29,q30];
-const concepts=[["Can a nonzero vector be a multiple of both (1,2) and (2,1)? Explain.","Compare the two coordinate ratios.","No. If a(1,2)=b(2,1), then a=2b and 2a=b, so a=b=0."],["Find two nonzero vectors of equal length whose sum is shorter than either.","Try opposite directions.","For example (3,0) and (−3,0) both have length 3, and their sum has length 0."],["A vector's projection onto a line is zero. Must the vector be zero?","Think of a right angle.","No. A nonzero vector perpendicular to the line has zero dot product with its direction."],["Find two distinct parallel planes and a line meeting both at right angles.","Choose a common normal.","Planes z=1 and z=3; the line (0,0,t) meets both, directed along their normal."],["Can a linear system have exactly three different solutions? Explain.","Use two different solutions.","No. If Au=Av=b, then A((1−t)u+tv)=b for every real t. Distinct u,v therefore give infinitely many solutions."],["Give two different invertible 2×2 matrices with the same RREF.","Think of elementary matrices.","I and [[1,2],[0,1]] both have RREF I."],["Suppose u, v, w belong to ℝ³ and v is not in span{u,w}. Could span{u,w} be all of ℝ³?","What would it mean for a span to be all of ℝ³?","No. If it were all of ℝ³, it would contain v."],["Can three distinct nonzero vectors in ℝ² be independent?","Use the dimension of the ambient space.","No; a linearly independent set in a two-dimensional vector space has at most two elements."],["Give a 2-equation system whose solution set is a line, and explain why.","Use dependent equations.","x+y=2 and 3x+3y=6. Both equations describe the same line."],["Find two different pairs of compatible rectangular matrix sizes for which AB is square but BA has a different size.","Use A of size m×n and B of size n×m.","For example A is 2×3 and B is 3×2; AB is 2×2 and BA 3×3. Or use 1×4 and 4×1."],["Find a nonzero 2×2 matrix whose square is zero.","Try a strictly upper triangular matrix.","[[0,1],[0,0]] is nonzero but its square is zero."],["If AB=I for square matrices, show B is invertible.","If Bv=0, apply A to both sides.","Bv=0 implies v=ABv=0. Thus every column of B is a pivot column. Since B is square, it’s invertible, and AB=I gives A=B⁻¹."],["Is the union of the two coordinate axes in ℝ² a subspace?","Test addition.","No. (1,0) and (0,1) belong, but their sum (1,1) does not."],["Can the null space of a 3×4 matrix equal all of ℝ⁴? Construct an example.","Think about the definition of null space.","Yes: the zero 3×4 matrix maps every vector in ℝ⁴ to zero."],["Can a 4×3 matrix have nullity 4?","Rank plus nullity equals the number of columns.","No. Nullity is at most 3 because its domain is ℝ³."],["Give a map from ℝ² to ℝ² that fixes zero but is not linear.","Try squaring one coordinate.","T(x,y)=(x²,y) fixes zero, but T(2,0)=(4,0) differs from 2T(1,0)=(2,0)."],["Can a square matrix have a one-dimensional column space and a zero-dimensional null space? Give an example or explain.","Use rank-nullity.","Only in size 1×1: [2] is an example. For size n>1, nullity would be n−1."],["Two linear maps agree on a basis. Can they differ anywhere else?","Express a vector as a linear combination of basis vectors.","No. Linearity determines their values on every linear combination, hence on the entire space."],["Can the composition of two nonzero linear maps be the zero map?","Let the image of the first lie in the kernel of the second.","Yes: S(x,y)=(x,0), T(x,y)=(0,y). Both are nonzero but T∘S=0."],["Construct a singular 3×3 matrix with every entry nonzero.","Make two rows equal.","The all-ones 3×3 matrix has rank 1 and hence determinant 0."],["If det A=−2 for a 2×2 matrix, what happens to the area of a unit square? What about orientation?","Area uses absolute value; the sign records orientation.","Area doubles to 2, and orientation reverses."],["Can a nonzero vector be an eigenvector for two different eigenvalues of the same matrix?","Subtract the two eigenvector equations.","No: Av=av=bv implies (a−b)v=0. Since v≠0, a=b."],["Construct a 2×2 matrix with sole eigenvalue 3 that is not diagonalizable.","A nonzero entry directly above the diagonal can reduce the eigenspace.","[[3,1],[0,3]] has characteristic polynomial (λ−3)² and a one-dimensional eigenspace."],["Can two independent eigenvectors have the same eigenvalue?","Try the identity.","Yes. Every nonzero vector is an eigenvector of I with eigenvalue 1; e₁,e₂ are independent."],["If A is similar to a diagonal matrix D with all diagonal entries ±1, what is A²?","Write A=PDP⁻¹.","A²=PD²P⁻¹=PIP⁻¹=I."],["Find a 2×2 matrix with det 0 and trace 4 that is diagonalizable.","Use diagonal entries 0 and 4.","diag(0,4) works and already has the standard basis as eigenvectors."],["If u is nonzero, can u belong to its own orthogonal complement?","Compute u·u.","No over the reals: u·u=‖u‖²>0."],["A vector is in the subspace onto which it is projected. What is the projection and distance?","Use the defining closest-point property.","The closest point is the vector itself, so the distance is 0."],["If Gram–Schmidt produces a zero vector at the third step, what does this say about the original first three vectors (assuming the first two steps succeeded)?","The third remainder is the third vector minus its projection onto the first two.","The third original vector lies in their span. The three original vectors are dependent."],["Give a 2×2 matrix with two different nonzero eigenvalues, determinant −6, and trace 1.","Find two numbers of product −6 and sum 1.","diag(3,−2) works. The coordinate vectors form an eigenbasis."]];
+const concepts=[["Can a nonzero vector be a multiple of both [[1],[2]] and [[2],[1]]? Explain.","Compare the two coordinate ratios.","No. If a[[1],[2]] = b[[2],[1]], then a=2b and 2a=b, so a=b=0."],["Find two nonzero vectors of equal length whose sum is shorter than either.","Try opposite directions.","For example [[3],[0]] and [[−3],[0]] both have length 3, and their sum has length 0."],["A vector's projection onto a line is zero. Must the vector be zero?","Think of a right angle.","No. A nonzero vector perpendicular to the line has zero dot product with its direction."],["Find two distinct parallel planes and a line meeting both at right angles.","Choose a common normal.","Planes z=1 and z=3; the line [[0],[0],[t]] meets both, directed along their normal."],["Can a linear system have exactly three different solutions? Explain.","Use two different solutions.","No. If Au=Av=b, then A((1−t)u+tv)=b for every real t. Distinct u,v therefore give infinitely many solutions."],["Give two different invertible 2×2 matrices with the same RREF.","Think of elementary matrices.","I and [[1,2],[0,1]] both have RREF I."],["Suppose u, v, w belong to ℝ³ and v is not in span{u,w}. Could span{u,w} be all of ℝ³?","What would it mean for a span to be all of ℝ³?","No. If it were all of ℝ³, it would contain v."],["Can three distinct nonzero vectors in ℝ² be independent?","Use the dimension of the ambient space.","No; a linearly independent set in a two-dimensional vector space has at most two elements."],["Give a 2-equation system whose solution set is a line, and explain why.","Use dependent equations.","x+y=2 and 3x+3y=6. Both equations describe the same line."],["Find two different pairs of compatible rectangular matrix sizes for which AB is square but BA has a different size.","Use A of size m×n and B of size n×m.","For example A is 2×3 and B is 3×2; AB is 2×2 and BA 3×3. Or use 1×4 and 4×1."],["Find a nonzero 2×2 matrix whose square is zero.","Try a strictly upper triangular matrix.","[[0,1],[0,0]] is nonzero but its square is zero."],["If AB=I for square matrices, show B is invertible.","If Bv=0, apply A to both sides.","Bv=0 implies v=ABv=0. Thus every column of B is a pivot column. Since B is square, it’s invertible, and AB=I gives A=B⁻¹."],["Is the union of the two coordinate axes in ℝ² a subspace?","Test addition.","No. [[1],[0]] and [[0],[1]] belong, but their sum [[1],[1]] does not."],["Can the null space of a 3×4 matrix equal all of ℝ⁴? Construct an example.","Think about the definition of null space.","Yes: the zero 3×4 matrix maps every vector in ℝ⁴ to zero."],["Can a 4×3 matrix have nullity 4?","Rank plus nullity equals the number of columns.","No. Nullity is at most 3 because its domain is ℝ³."],["Give a map from ℝ² to ℝ² that fixes zero but is not linear.","Try squaring one coordinate.","T[[x],[y]] = [[x²],[y]] fixes zero, but T[[2],[0]] = [[4],[0]] differs from 2T[[1],[0]] = [[2],[0]]."],["Can a square matrix have a one-dimensional column space and a zero-dimensional null space? Give an example or explain.","Use rank-nullity.","Only in size 1×1: [[2]] is an example. For size n>1, nullity would be n−1."],["Two linear maps agree on a basis. Can they differ anywhere else?","Express a vector as a linear combination of basis vectors.","No. Linearity determines their values on every linear combination, hence on the entire space."],["Can the composition of two nonzero linear maps be the zero map?","Let the image of the first lie in the kernel of the second.","Yes: S[[x],[y]] = [[x],[0]], T[[x],[y]] = [[0],[y]]. Both are nonzero but T∘S=0."],["Construct a singular 3×3 matrix with every entry nonzero.","Make two rows equal.","The all-ones 3×3 matrix has rank 1 and hence determinant 0."],["If det A=−2 for a 2×2 matrix, what happens to the area of a unit square? What about orientation?","Area uses absolute value; the sign records orientation.","Area doubles to 2, and orientation reverses."],["Can a nonzero vector be an eigenvector for two different eigenvalues of the same matrix?","Subtract the two eigenvector equations.","No: Av=av=bv implies (a−b)v=0. Since v≠0, a=b."],["Construct a 2×2 matrix with sole eigenvalue 3 that is not diagonalizable.","A nonzero entry directly above the diagonal can reduce the eigenspace.","[[3,1],[0,3]] has characteristic polynomial (λ−3)² and a one-dimensional eigenspace."],["Can two independent eigenvectors have the same eigenvalue?","Try the identity.","Yes. Every nonzero vector is an eigenvector of I with eigenvalue 1; e₁,e₂ are independent."],["If A is similar to a diagonal matrix D with all diagonal entries ±1, what is A²?","Write A=PDP⁻¹.","A²=PD²P⁻¹=PIP⁻¹=I."],["Find a 2×2 matrix with det 0 and trace 4 that is diagonalizable.","Use diagonal entries 0 and 4.","diag(0,4) works and already has the standard basis as eigenvectors."],["If u is nonzero, can u belong to its own orthogonal complement?","Compute u·u.","No over the reals: u·u=‖u‖²>0."],["A vector is in the subspace onto which it is projected. What is the projection and distance?","Use the defining closest-point property.","The closest point is the vector itself, so the distance is 0."],["If Gram–Schmidt produces a zero vector at the third step, what does this say about the original first three vectors (assuming the first two steps succeeded)?","The third remainder is the third vector minus its projection onto the first two.","The third original vector lies in their span. The three original vectors are dependent."],["Give a 2×2 matrix with two different nonzero eigenvalues, determinant −6, and trace 1.","Find two numbers of product −6 and sum 1.","diag(3,−2) works. The coordinate vectors form an eigenbasis."]];
 const labels=[
  "Displacements","Length and direction","Project onto a line","Line meets plane",
  "Classify a system","Solve by elimination","Test for membership","Dependence with a parameter",null,
@@ -140,7 +151,7 @@ extra(1, 'Integer coefficients', r => {
 });
 extra(2, 'A missing coordinate', r => {
   const a=n(r),b=n(r),h=z(r),k=Math.abs(n(r)),D=a*a+b*b+k*k;
-  return p(`For which real t is the distance from (${a}, t, ${b}) to (0, ${h}, 0) equal to ${root(D)}?`,
+  return p(`For which real t is the distance from ${fmt([a,"t",b])} to ${fmt([0,h,0])} equal to ${root(D)}?`,
     "Subtract the points, then square the length.",
     `The first and third coordinates contribute ${a*a+b*b} to the squared distance. Thus (t − (${h}))² = ${D} − ${a*a+b*b} = ${k*k}. Taking both signs gives t = ${h-k} or ${h+k}.`,
     [h-k,h+k].every(t=>dot([a,t-h,b],[a,t-h,b])===D) && k>0);
@@ -175,7 +186,7 @@ extra(3, 'Recover a dot product', r => {
 });
 extra(3, 'Perpendicular vectors', r => {
   const a=n(r),b=n(r),c=n(r),j=n(r),d=a*j===b*c ? 0 : j,e=a*c+b*d;
-  return p(`Find t so that ${fmt([a,b,1])} and (${c}, ${d}, t) are perpendicular. Which values of t make the angle acute?`,
+  return p(`Find t so that ${fmt([a,b,1])} and ${fmt([c,d,"t"])} are perpendicular. Which values of t make the angle acute?`,
     "Write their dot product as a function of t.",
     `The dot product is ${a*c} + (${b*d}) + t = ${e} + t. It vanishes at t = ${-e}. It is positive for t > ${-e}, giving an acute angle.`,
     a*d!==b*c && dot([a,b,1],[c,d,-e])===0 && dot([a,b,1],[c,d,1-e])===1);
@@ -268,7 +279,7 @@ extra(8, 'Four vectors, one relation', r => {
   const a=n(r),b=n(r),k=n(r),u=[1,a,0],w=[0,1,b],t=[0,0,1],s=add(add(u,scale(w,k)),t);
   return p(`For u = ${fmt(u)}, v = ${fmt(w)}, w = ${fmt(t)} and q = ${fmt(s)}, find all relations Au + Bv + Cw + Dq = 0.`,
     "First write q using the other three vectors. Are those three independent?",
-    `Matching coordinates in order gives q = ${form([1,k,1],["u","v","w"])}. In a zero combination of u,v,w the first coordinate forces the first coefficient to vanish, then the second and third do the same. So substituting for q gives (A,B,C,D) = t${fmt([-1,-k,-1,1])} for any real t.`,
+    `Matching coordinates in order gives q = ${form([1,k,1],["u","v","w"])}. In a zero combination of u,v,w the first coordinate forces the first coefficient to vanish, then the second and third do the same. So substituting for q gives [[A],[B],[C],[D]] = t${fmt([-1,-k,-1,1])} for any real t.`,
     det3([u,w,t])===1 && eq(mv(transpose([u,w,t,s]),[-1,-k,-1,1]),[0,0,0]));
 });
 extra(8, 'Two combinations', r => {
@@ -297,7 +308,7 @@ extra(10, 'One entry of a product', r => {
   const A=[v(3,r),v(3,r)], B=[v(4,r),v(4,r),v(4,r)], i=pick([0,1],r), j=pick([0,1,2,3],r), u=A[i], w=transpose(B)[j];
   return p(`A = ${sm(A)}\nB = ${sm(B)}\nWhich of AB and BA exist? Give the size of AB and find its entry in row ${i+1}, column ${j+1}.`,
     'Match the inner dimensions. You only need one row and one column.',
-    `The sizes are 2×3 and 3×4. AB is 2×4. BA does not exist because 4 ≠ 2. The requested entry is ${fmt(u)} · ${fmt(w)} = ${dot(u,w)}.`,
+    `The sizes are 2×3 and 3×4. AB is 2×4. BA does not exist because 4 ≠ 2. Transpose the chosen row and take its dot product with the chosen column. The entry is ${fmt(u)} · ${fmt(w)} = ${dot(u,w)}.`,
     mul(A,B)[i][j]===dot(u,w));
 });
 extra(10, 'A price change', r => {
@@ -319,8 +330,8 @@ extra(11, 'A power of a shear', r => {
   let C=[[1,0],[0,1]];
   for(let j=0;j<k;j++)C=mul(C,A);
   return p(`A = ${sm(A)}. Find A^${k} without doing ${k-1} full matrix multiplications. Explain the pattern.`,
-    'Follow the effect of A on an arbitrary vector (x,y).',
-    `Each application leaves x fixed and adds (${a})x to the second coordinate. After ${k} applications the result is (x, ${form([1,k*a],['y','x'])}). Hence A^${k} = ${sm(B)}.`,
+    'Follow the effect of A on an arbitrary vector [[x],[y]].',
+    `Each application leaves x fixed and adds (${a})x to the second coordinate. After ${k} applications the result is ${fmt(['x',form([1,k*a],['y','x'])])}. Hence A^${k} = ${sm(B)}.`,
     eq(B.flat(),C.flat()));
 });
 extra(12, 'Solve for a matrix on the left', r => {
@@ -339,7 +350,7 @@ extra(12, 'When does the inverse fail?', r => {
 });
 extra(12, 'An inverse by back substitution', r => {
   const a=n(r), b=n(r), c=z(r), A=[[1,a,c],[0,1,b],[0,0,1]], B=[[1,-a,a*b-c],[0,1,-b],[0,0,1]];
-  return p(`Find the inverse of\n${mat(A)}\nby solving A(x,y,z) = (u,v,w) from the bottom up.`,
+  return p(`Find the inverse of\n${mat(A)}\nby solving A[[x],[y],[z]] = [[u],[v],[w]] from the bottom up.`,
     'Express each unknown using only u, v and w before reading off the rows of the inverse.',
     `First z = w. Then y = ${form(B[1],['u','v','w'])}. Substitute both into the first row to get x = ${form(B[0],['u','v','w'])}. The coefficients give A⁻¹ =\n${mat(B)}`,
     eq(mul(B,A).flat(),[1,0,0,0,1,0,0,0,1]));
@@ -367,9 +378,9 @@ extra(14, 'A relation among the columns', r => {
 });
 extra(14, 'Membership in the row space', r => {
   const a=n(r), b=n(r), c=n(r), d=n(r), A=[[1,0,a],[0,1,b]], t=a*c+b*d;
-  return p(`For which t does (${c}, ${d}, t) belong to the row space of ${sm(A)}? Give a null vector perpendicular to every row.`,
-    'Look at the first two coordinates of a combination of the rows.',
-    `The row coefficients must be ${c} and ${d}. Their combination has last entry (${c})(${a}) + (${d})(${b}) = ${t}. So t = ${t}. The vector ${fmt([-a,-b,1])} has dot product 0 with both rows, hence is in the null space.`,
+  return p(`Let A = ${sm(A)}. For which t does ${fmt([c,d,"t"])} belong to the row space of A? Give a nonzero vector in the null space of A.`,
+    'The row space is the column space of Aᵀ. Look at the first two entries of each column of Aᵀ.',
+    `The coefficients of the two columns of Aᵀ must be ${c} and ${d}. Their combination has last entry (${c})(${a}) + (${d})(${b}) = ${t}. So t = ${t}. The vector ${fmt([-a,-b,1])} has dot product 0 with both columns of Aᵀ, so it is in the null space of A.`,
     eq(mv(A,[-a,-b,1]),[0,0])&&eq(mv(transpose(A),[c,d]),[c,d,t]));
 });
 extra(15, 'Reading dimensions from pivots', r => {
@@ -388,9 +399,9 @@ extra(15, 'Can these dimensions occur?', r => {
 });
 extra(16, 'Which coefficient makes it linear?', r => {
   const a=n(r), b=n(r), c=n(r);
-  return p(`When is T(x,y) = (${form([a,b],['x','y'])}, y + (t − (${c}))x²) linear? Give the standard matrix in that case.`,
-    'Compare T(2,0) with twice T(1,0).',
-    `The second entries of T(2,0) and 2T(1,0) must agree, so 4(t − (${c})) = 2(t − (${c})). This forces t = ${c}. For that value the quadratic term vanishes and T is multiplication by ${sm([[a,b],[0,1]])}.`,
+  return p(`When is T[[x],[y]] = [[${form([a,b],['x','y'])}],[y + (t − (${c}))x²]] linear? Give the standard matrix in that case.`,
+    'Compare T[[2],[0]] with twice T[[1],[0]].',
+    `The second entries of T[[2],[0]] and 2T[[1],[0]] must agree, so 4(t − (${c})) = 2(t − (${c})). This forces t = ${c}. For that value the quadratic term vanishes and T is multiplication by ${sm([[a,b],[0,1]])}.`,
     mv([[a,b],[0,1]],[2,0])[0]===2*a&&4*(c+1-c)!==2*(c+1-c));
 });
 extra(16, 'Predict an output', r => {
@@ -402,28 +413,28 @@ extra(16, 'Predict an output', r => {
 });
 extra(16, 'Check the consistency of three outputs', r => {
   const a=n(r), b=n(r), A=[[n(r),z(r)],[z(r),n(r)]], h=mv(A,[a,b]), d=pick([0,n(r)],r);
-  return p(`Could a linear map take (1,0), (0,1) and ${fmt([a,b])} to ${fmt(transpose(A)[0])}, ${fmt(transpose(A)[1])} and ${fmt([h[0],h[1]+d])}, respectively?`,
+  return p(`Could a linear map take [[1],[0]], [[0],[1]] and ${fmt([a,b])} to ${fmt(transpose(A)[0])}, ${fmt(transpose(A)[1])} and ${fmt([h[0],h[1]+d])}, respectively?`,
     'The first two outputs force the columns of the matrix.',
     `The only possible matrix is ${sm(A)}. Multiplying by ${fmt([a,b])} gives ${fmt(h)}. `+(d?'This differs in the second coordinate, so no such map exists.':'The third output agrees, so this matrix works.'),
     eq(h,[h[0],h[1]+d])===(d===0));
 });
 extra(18, 'Three columns from three measurements', r => {
   const a=n(r), x=v(2,r), y=v(2,r), w=v(2,r), c=add(x,y), d=add(y,scale(w,a)), A=transpose([x,y,w]);
-  return p(`A linear map T takes (1,0,0) to ${fmt(x)}, (1,1,0) to ${fmt(c)} and (0,1,${a}) to ${fmt(d)}. Find its standard matrix.`,
+  return p(`A linear map T takes [[1],[0],[0]] to ${fmt(x)}, [[1],[1],[0]] to ${fmt(c)} and ${fmt([0,1,a])} to ${fmt(d)}. Find its standard matrix.`,
     'Use the first measurement to isolate column 2. Then use column 2 to isolate column 3.',
     `Column 1 is ${fmt(x)}. Column 2 is ${fmt(c)} − ${fmt(x)} = ${fmt(y)}. Subtract this from ${fmt(d)} and divide by ${a} to get column 3, ${fmt(w)}. Thus A = ${sm(A)}.`,
     eq(mv(A,[1,1,0]),c)&&eq(mv(A,[0,1,a]),d)&&a!==0);
 });
 extra(18, 'How much is determined?', r => {
   const a=n(r), u=[1,a], x=v(2,r), k=pick([2,3,-2,-3],r), A=[[x[0],0],[x[1],0]], B=[[x[0]-a,1],[x[1],0]];
-  return p(`A linear map L from ℝ² to ℝ² satisfies L${fmt(u)} = ${fmt(x)}. Which of L${fmt(scale(u,k))} and L(0,1) are determined? Prove your answer.`,
+  return p(`A linear map L from ℝ² to ℝ² satisfies L${fmt(u)} = ${fmt(x)}. Which of L${fmt(scale(u,k))} and L[[0],[1]] are determined? Prove your answer.`,
     'You can freely choose one more image if the corresponding inputs form a basis.',
     `The first is ${k} times ${fmt(x)}, namely ${fmt(scale(x,k))}. The second can vary. Both ${sm(A)} and ${sm(B)} send ${fmt(u)} to ${fmt(x)}, but their second columns differ.`,
     eq(mv(A,u),x)&&eq(mv(B,u),x)&&!eq(mv(A,[0,1]),mv(B,[0,1])));
 });
 extra(18, 'Recover a map from its formula', r => {
   const A=[[n(r),0,n(r)],[n(r),n(r),0]], k=n(r), x=[1,k,-1], h=transpose(A);
-  return p(`T(x,y,z) = (${form(A[0],['x','y','z'])}, ${form(A[1],['x','y','z'])}). Find its standard matrix. Use its columns to compute T${fmt(x)}.`,
+  return p(`T[[x],[y],[z]] = ${fmt(A.map(r=>form(r,['x','y','z'])))}. Find its standard matrix. Use its columns to compute T${fmt(x)}.`,
     'A missing variable has coefficient zero. Keep the variables in the same order in both rows.',
     `Reading the coefficients gives ${sm(A)}. Take column 1 plus (${k}) times column 2 minus column 3. This gives ${fmt(mv(A,x))}.`,
     eq(sub(add(h[0],scale(h[1],k)),h[2]),mv(A,x)));
@@ -432,14 +443,14 @@ extra(19, 'Reflect and stretch', r => {
   const a=pick([2,3,4,5],r), u=[n(r),n(r)], F=[[0,1],[1,0]], S=[[a,0],[0,1]], A=mul(S,F), B=mul(F,S);
   return p(`Reflect across y = x, then stretch horizontally by a factor of ${a}. Find the composite matrix and the image of ${fmt(u)}. Would reversing the order give the same map?`,
     'Reflection swaps the coordinates. Horizontal stretching scales the first coordinate only.',
-    `The point (x,y) goes to (y,x), then to (${a}y,x). Thus the matrix is ${sm(A)} and the image is ${fmt(mv(A,u))}. In reverse order the output is (y,${a}x), with matrix ${sm(B)}. These maps differ.`,
+    `The point [[x],[y]] goes to [[y],[x]], then to [[${a}y],[x]]. Thus the matrix is ${sm(A)} and the image is ${fmt(mv(A,u))}. In reverse order the output is [[y],[${a}x]], with matrix ${sm(B)}. These maps differ.`,
     eq(mv(A,u),[a*u[1],u[0]])&&!eq(mv(B,u),mv(A,u)));
 });
 extra(19, 'Project after a shear', r => {
   const k=n(r), H=[[1,k],[0,1]], P=[[1,0],[0,0]], A=mul(P,H), u=[-k,1];
-  return p(`Shear (x,y) to (${form([1,k],['x','y'])}, y), then project orthogonally onto the x-axis. Find the composite matrix and the line it sends to zero. What happens if you repeat the whole operation?`,
+  return p(`Shear [[x],[y]] to [[${form([1,k],['x','y'])}],[y]], then project orthogonally onto the x-axis. Find the composite matrix and the line it sends to zero. What happens if you repeat the whole operation?`,
     'After the projection the second coordinate is zero. What does the shear do to points on the x-axis?',
-    `The output is (${form([1,k],['x','y'])}, 0), so the matrix is ${sm(A)}. For zero output we need x = ${form([-k],['y'])}, giving the line spanned by ${fmt(u)}. Repeating has no effect because both operations fix the x-axis pointwise.`,
+    `The output is [[${form([1,k],['x','y'])}],[0]], so the matrix is ${sm(A)}. For zero output we need x = ${form([-k],['y'])}, giving the line spanned by ${fmt(u)}. Repeating has no effect because both operations fix the x-axis pointwise.`,
     eq(mv(A,u),[0,0])&&eq(mul(A,A).flat(),A.flat()));
 });
 
@@ -477,15 +488,15 @@ extra(22,'Shift an eigenvalue',r=>{
 });
 extra(23,'Trace and determinant',r=>{
  const a=z(r),b=n(r),A=[[a,b],[b,a]],u=a+b,v=a-b;
- return p('Find p(t) = det(tI − A) and the multiplicities of both eigenvalues of '+sm(A)+'.','Factor a difference of squares.', 'p(t) = (t − ('+a+'))² − '+b*b+' = (t − ('+u+'))(t − ('+v+')). Each root is simple, so each has algebraic and geometric multiplicity 1. Eigenvectors are (1, 1) and (1, −1), respectively.',u!==v&&u*v===det2(A)&&eq(mv(A,[1,1]),[u,u])&&eq(mv(A,[1,-1]),[v,-v]));
+ return p('Find p(t) = det(tI − A) and the multiplicities of both eigenvalues of '+sm(A)+'.','Factor a difference of squares.', 'p(t) = (t − ('+a+'))² − '+b*b+' = (t − ('+u+'))(t − ('+v+')). Each root is simple, so each has algebraic and geometric multiplicity 1. Eigenvectors are [[1],[1]] and [[1],[−1]], respectively.',u!==v&&u*v===det2(A)&&eq(mv(A,[1,1]),[u,u])&&eq(mv(A,[1,-1]),[v,-v]));
 });
 extra(23,'One repeated root',r=>{
  const a=z(r),b=n(r),c=pick([0,n(r)],r),A=[[a,b,0],[0,a,c],[0,0,a]];
- return p('Find the characteristic polynomial and a basis of the eigenspace. Give both multiplicities.\n'+mat(A),'Subtract the diagonal entry times I. Which variables are forced to vanish?', 'Triangularity gives p(t) = (t − ('+a+'))³, so the algebraic multiplicity is 3. The first row of A − ('+a+')I forces y = 0. '+(c?'The second forces z = 0. A basis is (1, 0, 0). The geometric multiplicity is 1.':'Both x and z are free. A basis is (1, 0, 0), (0, 0, 1). The geometric multiplicity is 2.'),b!==0&&eq(mv(A,[0,0,1]),[0,0,a])===(c===0));
+ return p('Find the characteristic polynomial and a basis of the eigenspace. Give both multiplicities.\n'+mat(A),'Subtract the diagonal entry times I. Which variables are forced to vanish?', 'Triangularity gives p(t) = (t − ('+a+'))³, so the algebraic multiplicity is 3. The first row of A − ('+a+')I forces y = 0. '+(c?'The second forces z = 0. A basis is [[1],[0],[0]]. The geometric multiplicity is 1.':'Both x and z are free. A basis is [[1],[0],[0]], [[0],[0],[1]]. The geometric multiplicity is 2.'),b!==0&&eq(mv(A,[0,0,1]),[0,0,a])===(c===0));
 });
 extra(24,'Order the eigenbasis',r=>{
  const a=z(r),b=n(r),A=[[a,b],[b,a]],k=n(r),j=n(r),P=[[k,j],[-k,j]],D=[[a-b,0],[0,a+b]];
- return p('Let A = '+sm(A)+' and P = '+sm(P)+'. Find a diagonal D satisfying AP = PD. Why is P invertible?', 'Apply A to each column separately.', 'The first column is a multiple of (1, −1), with eigenvalue '+(a-b)+'. The second is a multiple of (1, 1), with eigenvalue '+(a+b)+'. Thus D = '+sm(D)+'. Also det P = '+det2(P)+' ≠ 0.',det2(P)!==0&&eq(mul(A,P).flat(),mul(P,D).flat()));
+ return p('Let A = '+sm(A)+' and P = '+sm(P)+'. Find a diagonal D satisfying AP = PD. Why is P invertible?', 'Apply A to each column separately.', 'The first column is a multiple of [[1],[−1]], with eigenvalue '+(a-b)+'. The second is a multiple of [[1],[1]], with eigenvalue '+(a+b)+'. Thus D = '+sm(D)+'. Also det P = '+det2(P)+' ≠ 0.',det2(P)!==0&&eq(mul(A,P).flat(),mul(P,D).flat()));
 });
 extra(24,'A two-dimensional eigenspace',r=>{
  const a=z(r),k=n(r),b=a+k,c=n(r),A=[[a,0,c*k],[0,a,0],[0,0,b]],P=[[1,0,c],[0,1,0],[0,0,1]],D=[[a,0,0],[0,a,0],[0,0,b]];
@@ -493,7 +504,7 @@ extra(24,'A two-dimensional eigenspace',r=>{
 });
 extra(25,'Powers on a vector',r=>{
  const a=n(r),b=n(r),A=[[a,b],[b,a]],k=n(r),j=n(r),m=pick([3,4,5],r),x=[k+j,k-j],u=k*((a+b)**m),w=j*((a-b)**m),y=[u+w,u-w];
- return p('For A = '+sm(A)+', compute A^'+m+' applied to '+fmt(x)+' without forming the matrix power.', 'Resolve the vector along (1, 1) and (1, −1).', 'The initial coefficients are '+k+' and '+j+' (half the sum and half the difference). The eigenvalues are '+(a+b)+' and '+(a-b)+'. Multiply each coefficient by its eigenvalue to power '+m+'. This gives '+u+' and '+w+', so the result is '+fmt(y)+'.',eq(Array(m).fill(0).reduce(t=>mv(A,t),x),y));
+ return p('For A = '+sm(A)+', compute A^'+m+' applied to '+fmt(x)+' without forming the matrix power.', 'Resolve the vector along [[1],[1]] and [[1],[−1]].', 'The initial coefficients are '+k+' and '+j+' (half the sum and half the difference). The eigenvalues are '+(a+b)+' and '+(a-b)+'. Multiply each coefficient by its eigenvalue to power '+m+'. This gives '+u+' and '+w+', so the result is '+fmt(y)+'.',eq(Array(m).fill(0).reduce(t=>mv(A,t),x),y));
 });
 extra(25,'Test for similarity',r=>{
  const a=n(r),b=n(r),k=pick([0,pick(nums.filter(t=>t!==b),r)],r),A=[[a,b],[0,a]],B=[[a,k],[0,a]],s=frac(k||1,b);
@@ -501,7 +512,7 @@ extra(25,'Test for similarity',r=>{
 });
 extra(27,'Two perpendicularity conditions',r=>{
  const a=n(r),b=n(r),c=z(r),u=[1,0,a,c],v=[0,1,0,b],x=[-a,0,1,0],y=[-c,-b,0,1];
- return p('Give a basis for the vectors in ℝ⁴ perpendicular to both '+fmt(u)+' and '+fmt(v)+'.','Let the last two coordinates be free.', 'Call the last two coordinates s and t. The dot products force the first two coordinates to be '+form([-a,-c],['s','t'])+' and '+form([-b],['t'])+'. Set (s,t) to (1,0) and (0,1) to get the basis '+fmt(x)+', '+fmt(y)+'.',[u,v].every(t=>!dot(t,x)&&!dot(t,y)));
+ return p('Give a basis for the vectors in ℝ⁴ perpendicular to both '+fmt(u)+' and '+fmt(v)+'.','Let the last two coordinates be free.', 'Call the last two coordinates s and t. The dot products force the first two coordinates to be '+form([-a,-c],['s','t'])+' and '+form([-b],['t'])+'. Take s = 1, t = 0 and then s = 0, t = 1 to get the basis '+fmt(x)+', '+fmt(y)+'.',[u,v].every(t=>!dot(t,x)&&!dot(t,y)));
 });
 extra(27,'Orthogonal coordinates',r=>{
  const k=n(r),u=[k,1],w=[1,-k],x=v(2,r),d=1+k*k,a=dot(x,u),b=dot(x,w);
@@ -533,7 +544,7 @@ extra(30,'A singular matrix',r=>{
 });
 extra(30,'A scaled reflection',r=>{
  const a=n(r),A=[[0,a],[a,0]],x=[n(r),z(r)],y=mv(A,x);
- return p('For A = '+sm(A)+', find (1) Ax at x = '+fmt(x)+', (2) det A, (3) rank, (4) nullity, (5) A², (6) A⁻¹, (7) eigenvalues and (8) an orthogonal eigenbasis.', 'The map exchanges the coordinates and multiplies both by the same number.', 'Swapping and scaling gives (1) '+fmt(y)+'. The determinant (2) is '+(-a*a)+', so (3) rank 2 and (4) nullity 0. Two swaps cancel, giving (5) A² = '+a*a+'I and (6) A⁻¹ = A/'+a*a+'. Equal coordinates keep their order and opposite coordinates change sign. Thus (7) λ = '+a+' and '+(-a)+' with (8) respective eigenvectors (1, 1) and (1, −1).',det2(A)===-a*a&&eq(mul(A,A).flat(),[a*a,0,0,a*a]));
+ return p('For A = '+sm(A)+', find (1) Ax at x = '+fmt(x)+', (2) det A, (3) rank, (4) nullity, (5) A², (6) A⁻¹, (7) eigenvalues and (8) an orthogonal eigenbasis.', 'The map exchanges the coordinates and multiplies both by the same number.', 'Swapping and scaling gives (1) '+fmt(y)+'. The determinant (2) is '+(-a*a)+', so (3) rank 2 and (4) nullity 0. Two swaps cancel, giving (5) A² = '+a*a+'I and (6) A⁻¹ = A/'+a*a+'. Equal coordinates keep their order and opposite coordinates change sign. Thus (7) λ = '+a+' and '+(-a)+' with (8) respective eigenvectors [[1],[1]] and [[1],[−1]].',det2(A)===-a*a&&eq(mul(A,A).flat(),[a*a,0,0,a*a]));
 });
 
 // Short comparisons with arithmetic in the field of two elements.
@@ -551,7 +562,7 @@ extra(1,"F₂ · Adding binary vectors",r=>{
 extra(6,"F₂ · Row reduction",r=>{
   const [a,b]=pick([[0,0],[0,1],[1,1]],r);
   const d=a^b,c=pick([d,d,1^d],r);
-  return p(`Solve over F₂. List every solution (x, y, z).\nx + y = ${a}\ny + z = ${b}\nx + z = ${c}`,
+  return p(`Solve over F₂. List every solution [[x],[y],[z]].\nx + y = ${a}\ny + z = ${b}\nx + z = ${c}`,
     'Add the first two rows. Compare the result with the last row.',
     `Adding the first two rows gives x + z = ${d}. `+(d!==c?
       `The last row gives x + z = ${c}. Adding these rows gives 0 = 1, so there is no solution.`:
@@ -562,16 +573,16 @@ extra(8,"F₂ · Linear independence",r=>{
   const k=pick([s,pick(nonzero3.filter(m=>m!==i&&m!==j&&m!==s),r)],r);
   return p(`Are u = ${b3(i)}, v = ${b3(j)} and w = ${b3(k)} linearly independent over F₂?`,
     'How many choices are there for the coefficients of u and v? List the combinations.',
-    `The distinct nonzero vectors u and v are independent over F₂. Their span consists of (0, 0, 0), ${b3(i)}, ${b3(j)} and u + v = ${b3(s)}. `+
+    `The distinct nonzero vectors u and v are independent over F₂. Their span consists of [[0],[0],[0]], ${b3(i)}, ${b3(j)} and u + v = ${b3(s)}. `+
     (k===s?'Here w = u + v, so u + v + w = 0. The three vectors are dependent.':'The vector w is outside that span. All three are independent.'));
 });
 extra(13,"F₂ · A basis from free variables",r=>{
   const a=bits(pick([1,2,3,4,5,6],r),3);
   const basis=a.map((x,i)=>fmt([...bits(4>>i,3),x]));
   const rhs=a.map((x,i)=>x?['x','y','z'][i]:'').filter(Boolean).join(' + ');
-  return p(`Find a basis for the subspace of F₂⁴ consisting of all (x, y, z, w) with w = ${rhs}. How many vectors are in the subspace?`,
+  return p(`Find a basis for the subspace of F₂⁴ consisting of all vectors [[x],[y],[z],[w]] with w = ${rhs}. How many vectors are in the subspace?`,
     'Choose x, y and z freely. What happens when just one of them is 1?',
-    `A basis is ${basis.join(', ')}. The first three entries make the vectors independent. Combining them with coefficients x, y and z gives (x, y, z, ${rhs}). The three free entries give 2³ = 8 vectors.`);
+    `A basis is ${basis.join(', ')}. The first three entries make the vectors independent. Combining them with coefficients x, y and z gives [[x],[y],[z],[${rhs}]]. The three free entries give 2³ = 8 vectors.`);
 });
 extra(15,"F₂ · Counting solutions",r=>{
   const m=pick([2,3,4],r),n=m+pick([1,2,3],r),k=pick([m-1,m],r),d=n-k;
@@ -589,12 +600,12 @@ extra(21,"F₂ · Invertibility modulo 2",r=>{
 });
 extra(24,"F₂ · Finding an eigenbasis",r=>{
   const a=pick([0,1],r),b=pick([0,1],r),upper=pick([true,false],r);
-  const A=upper?[[a,1],[0,b]]:[[b,0],[1,a]],e=upper?'(1, 0)':'(0, 1)';
+  const A=upper?[[a,1],[0,b]]:[[b,0],[1,a]],e=upper?fmt([1,0]):fmt([0,1]);
   return p(`Does A = ${sm(A)} have an eigenbasis over F₂? Exhibit one if possible.`,
-    'The only nonzero vectors are (1, 0), (0, 1) and (1, 1). You can also read the eigenvalues from the diagonal.',
+    'The only nonzero vectors are [[1],[0]], [[0],[1]] and [[1],[1]]. You can also read the eigenvalues from the diagonal.',
     `The matrix is triangular. `+(a===b?
     `The only eigenvalue is ${a}. From Av = ${a?'v':'0'}, the ${upper?'second':'first'} coordinate of v must be 0. The only nonzero eigenvector is ${e}, so there is no eigenbasis.`:
-    `Its eigenvalues are 0 and 1. The vector ${e} has eigenvalue ${a}, and A(1, 1) = ${fmt([b,b])}, so (1, 1) has eigenvalue ${b}. These two vectors form an eigenbasis.`));
+    `Its eigenvalues are 0 and 1. The vector ${e} has eigenvalue ${a}, and A[[1],[1]] = ${fmt([b,b])}, so [[1],[1]] has eigenvalue ${b}. These two vectors form an eigenbasis.`));
 });
 extra(27,"F₂ · Orthogonal complements",r=>{
   const a=bits(pick(nonzero3,r),3),i=a.indexOf(1),v=fmt(a);
@@ -603,8 +614,8 @@ extra(27,"F₂ · Orthogonal complements",r=>{
   const sum=vars.filter((_,j)=>a[j]).join(' + '),rhs=f.filter(j=>a[j]).map(j=>vars[j]).join(' + ')||'0';
   const d=a.reduce((x,y)=>x+y,0)%2;
   return p(`In F₂³ let W be the span of v = ${v}. Use the coordinate dot product modulo 2. Find a basis for W⊥. Does v belong to W⊥?`,
-    'Set (x, y, z) · v = 0. Then test v itself in this equation.',
-    `We need ${sum} = 0${rhs==='0'?'':`, or ${vars[i]} = ${rhs}`}. Choose ${vars[f[0]]} and ${vars[f[1]]} freely. Setting that pair to (1, 0) and (0, 1) gives a basis ${basis[0]}, ${basis[1]}. Since v · v = ${d}, v ${d?'does not belong':'belongs'} to W⊥.`);
+    'Set [[x],[y],[z]] · v = 0. Then test v itself in this equation.',
+    `We need ${sum} = 0${rhs==='0'?'':`, or ${vars[i]} = ${rhs}`}. Choose ${vars[f[0]]} and ${vars[f[1]]} freely. Taking each free variable in turn to be 1 and the other 0 gives a basis ${basis[0]}, ${basis[1]}. Since v · v = ${d}, v ${d?'does not belong':'belongs'} to W⊥.`);
 });
 
 for(const [review,first,last] of [[9,1,8],[17,10,16],[26,18,25]]){
@@ -616,24 +627,59 @@ const number=i=>String(i+1).padStart(2,"0");
 const hwHash=i=>"#hw-"+number(i);
 topics.forEach(([title],i)=>topic.add(new Option(number(i)+" — "+title,i)));
 let previous="",lastType=null;
+// Keep arithmetic text separate from the DOM. Only explicitly bracketed
+// matrices become grids. Scalar pairs, basis lists and indices stay in prose.
+const superscriptDigits="⁰¹²³⁴⁵⁶⁷⁸⁹⁻ᵀ";
+const subscriptDigits="₀₁₂₃₄₅₆₇₈₉";
+function putMath(node,text){
+ const addText=t=>{if(t)node.append(document.createTextNode(t))};
+ let next=0;
+ for(const m of text.matchAll(/F₂[²³⁴]?|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ᵀ]+|\^(?:\d+|m)|[₀-₉]+/g)){
+  addText(text.slice(next,m.index));
+  const token=m[0];
+  if(token.startsWith("F₂")){
+   const f=document.createElement("span");
+   f.className="binary-field";
+   f.append(document.createTextNode("𝔽"));
+   const sub=document.createElement("sub");
+   sub.textContent="2";
+   f.append(sub);
+   if(token.length===3){
+    const sup=document.createElement("sup");
+    sup.textContent=String(superscriptDigits.indexOf(token[2]));
+    f.append(sup);
+   }
+   node.append(f);
+  }else{
+   const lower=subscriptDigits.includes(token[0]);
+   const el=document.createElement(lower?"sub":"sup");
+   const map=lower?subscriptDigits:superscriptDigits;
+   el.textContent=token.startsWith("^")?token.slice(1):[...token].map(c=>"0123456789−T"[map.indexOf(c)]).join("");
+   node.append(el);
+  }
+  next=m.index+token.length;
+ }
+ addText(text.slice(next));
+}
 function render(id,value){
  const node=byId(id);
  node.replaceChildren();
  const parts=value.split(/(\[\[[^\n]*?\]\]|^(?:\[ [^\n]+ \]\n)+\[ [^\n]+ \]$)/gm);
  parts.forEach((text,i)=>{
-   if(i%2===0){node.append(document.createTextNode(text));return}
-   const block=document.createElement("span");
-   block.className="matrix";
+   if(i%2===0){putMath(node,text);return}
    const rows=text.startsWith("[[")?text.slice(2,-2).split(/\],\s*\[/).map(s=>s.split(/,\s*/)):
     text.split("\n").map(row=>row.slice(1,-1).trim().split(/\s+/));
+   const column=rows.length>1 && rows[0].length===1;
+   const block=document.createElement("span");
+   block.className=column?"matrix column-vector":"matrix";
    block.style.gridTemplateColumns="repeat("+rows[0].length+",auto)";
    rows.forEach(row=>row.forEach(x=>{
      const entry=document.createElement("span");
-     entry.textContent=x.replace(/^-/,"−");
+     putMath(entry,x.replace(/^-/,"−"));
      block.append(entry);
    }));
    block.setAttribute("role","img");
-   block.setAttribute("aria-label","Matrix. "+rows.map(row=>"Row "+row.join(", ")).join(". "));
+   block.setAttribute("aria-label",column?"Column vector. "+rows.flat().join(", "):"Matrix. "+rows.map(row=>"Row "+row.join(", ")).join(". "));
    node.append(block);
  });
 }
@@ -651,14 +697,14 @@ function show(){
  if(!q.check)throw new Error("Invalid exercise");
  previous=q.question;
  lastType=chosen;
- byId("section").textContent="Homework "+number(i)+" · "+chosen.label+(chosen.source===i?"":" · "+topics[chosen.source][0]);
+ render("section","Homework "+number(i)+" · "+chosen.label+(chosen.source===i?"":" · "+topics[chosen.source][0]));
  byId("hintbox").open=byId("answerbox").open=false;
  for(const id of ["question","hint","answer"])render(id,q[id]);
 }
 function selectHomework(i,overF2=false){
  topic.value=String(i);
  typeMenu.replaceChildren(new Option("Mixed practice","mix"));
- sets[i].forEach(({label,source},j)=>typeMenu.add(new Option((source===i?"":number(source)+" — ")+label,j)));
+ sets[i].forEach(({label,source},j)=>typeMenu.add(new Option((source===i?"":number(source)+" — ")+label.replace("F₂","𝔽₂"),j)));
  if(overF2){
   const opt=sets[i].findIndex(t=>t.source===i && t.label.startsWith("F₂"));
   if(opt>=0)typeMenu.value=String(opt);
